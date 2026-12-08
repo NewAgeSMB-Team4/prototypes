@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System — DRIVEWAVE Driving Academy</title>
+  <meta name="description" content="DRIVEWAVE brand identity, design tokens and UI components.">
+  <meta name="theme-color" content="#3155F5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%233155F5'/%3E%3Cpath d='M5 26c5 0 6-10 12-10s6 10 12 10' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='31' cy='11' r='3.2' fill='%23FF7138'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body data-page="design-system" class="bg-cloud font-sans text-navy antialiased overflow-x-hidden">
+  <div data-component="header"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/components.js"></script>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+      <div class="absolute -right-20 -top-20 w-96 h-96 rounded-full bg-lavender" aria-hidden="true"></div>
+      <div class="absolute right-40 top-40 w-24 h-24 rounded-full bg-sunny" aria-hidden="true"></div>
+      <div class="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 pb-14">
+        <nav aria-label="Breadcrumb" class="text-sm text-navy-400 flex items-center gap-2">
+          <a href="index.html" class="hover:text-electric">Home</a><i data-lucide="chevron-right" class="w-4 h-4"></i><span class="text-navy font-semibold" aria-current="page">Design system</span>
+        </nav>
+        <p class="font-mono text-eyebrow uppercase text-electric mt-8">DRIVEWAVE · Design System v1.0</p>
+        <h1 class="font-display font-extrabold text-mega mt-4 max-w-4xl">Built for the open road.</h1>
+        <p class="text-lg sm:text-xl text-navy-500 mt-6 max-w-2xl">The tokens, components and motion rules behind every DRIVEWAVE page. Friendly enough for a nervous 16-year-old, trustworthy enough for their parents.</p>
+        <div class="flex flex-wrap gap-2 mt-8">
+          <span class="rounded-full bg-electric text-white px-4 py-2 text-sm font-bold">Friendly</span>
+          <span class="rounded-full bg-navy text-white px-4 py-2 text-sm font-bold">Trustworthy</span>
+          <span class="rounded-full bg-tangerine text-white px-4 py-2 text-sm font-bold">Energetic</span>
+          <span class="rounded-full bg-sunny px-4 py-2 text-sm font-bold">Youthful</span>
+          <span class="rounded-full bg-mint px-4 py-2 text-sm font-bold">Safe</span>
+          <span class="rounded-full bg-lavender px-4 py-2 text-sm font-bold">Approachable</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 pb-24 grid lg:grid-cols-[220px_1fr] gap-10">
+      <!-- Sidebar -->
+      <aside class="hidden lg:block">
+        <nav class="sticky top-28 space-y-1 text-sm font-semibold" aria-label="Design system sections">
+          <a href="#brand" class="block rounded-xl px-3 py-2 hover:bg-white">Brand</a>
+          <a href="#color" class="block rounded-xl px-3 py-2 hover:bg-white">Color</a>
+          <a href="#type" class="block rounded-xl px-3 py-2 hover:bg-white">Typography</a>
+          <a href="#shape" class="block rounded-xl px-3 py-2 hover:bg-white">Radius, spacing &amp; depth</a>
+          <a href="#buttons" class="block rounded-xl px-3 py-2 hover:bg-white">Buttons</a>
+          <a href="#forms" class="block rounded-xl px-3 py-2 hover:bg-white">Forms &amp; selection</a>
+          <a href="#booking" class="block rounded-xl px-3 py-2 hover:bg-white">Booking components</a>
+          <a href="#cards" class="block rounded-xl px-3 py-2 hover:bg-white">Cards</a>
+          <a href="#feedback" class="block rounded-xl px-3 py-2 hover:bg-white">Feedback</a>
+          <a href="#icons" class="block rounded-xl px-3 py-2 hover:bg-white">Iconography</a>
+          <a href="#motion" class="block rounded-xl px-3 py-2 hover:bg-white">Motion</a>
+        </nav>
+      </aside>
+
+      <div class="space-y-20 min-w-0">
+        <!-- BRAND -->
+        <section id="brand" class="scroll-mt-28" data-reveal>
+          <h2 class="font-display font-bold text-title">Brand</h2>
+          <div class="grid md:grid-cols-2 gap-4 mt-6">
+            <div class="rounded-4xl bg-white shadow-card p-8 grid place-items-center min-h-[200px]"><div data-logo-light></div></div>
+            <div class="rounded-4xl bg-navy p-8 grid place-items-center min-h-[200px]"><div data-logo-dark></div></div>
+          </div>
+          <div class="grid md:grid-cols-3 gap-4 mt-4">
+            <div class="rounded-4xl bg-white shadow-card p-6">
+              <p class="font-mono text-eyebrow uppercase text-navy-400">The mark</p>
+              <p class="mt-3 text-navy-600 text-[0.95rem]">A rolling hill becomes a road: the <b>wave</b> is the journey, the dashed <b class="text-sunny-700">yellow lane</b> is guidance, the <b class="text-tangerine-600">orange dot</b> is the destination.</p>
+            </div>
+            <div class="rounded-4xl bg-mint-100 p-6">
+              <p class="font-mono text-eyebrow uppercase text-mint-800">Voice: do</p>
+              <ul class="mt-3 space-y-2 text-[0.95rem]">
+                <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-1 text-mint-700 shrink-0"></i>“Nervous? That’s normal. We start in a quiet lot.”</li>
+                <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-1 text-mint-700 shrink-0"></i>Plain prices, plain language, no fine print.</li>
+              </ul>
+            </div>
+            <div class="rounded-4xl bg-tangerine-50 p-6">
+              <p class="font-mono text-eyebrow uppercase text-tangerine-700">Voice: don’t</p>
+              <ul class="mt-3 space-y-2 text-[0.95rem]">
+                <li class="flex gap-2"><i data-lucide="x" class="w-4 h-4 mt-1 text-tangerine-600 shrink-0"></i>Fear-based safety messaging or shaming.</li>
+                <li class="flex gap-2"><i data-lucide="x" class="w-4 h-4 mt-1 text-tangerine-600 shrink-0"></i>Jargon like “BTW hrs” without explaining it.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- COLOR -->
+        <section id="color" class="scroll-mt-28" data-reveal>
+          <h2 class="font-display font-bold text-title">Color</h2>
+          <p class="text-navy-500 mt-2 max-w-2xl">A warm, multi-color palette used by <b>role</b>, not decoration. Each section of a page leads with one hue so the site never reads as “all blue”.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 mt-6" data-swatches></div>
+
+          <div class="rounded-4xl bg-white shadow-card p-6 mt-4">
+            <p class="font-bold">Usage ratio</p>
+            <div class="flex h-12 rounded-2xl overflow-hidden mt-4 text-[0.65rem] font-bold" aria-label="Approximate color usage">
+              <div class="bg-cloud ring-1 ring-inset ring-navy/10 grid place-items-center" style="width:42%">Off White 42%</div>
+              <div class="bg-navy text-white grid place-items-center" style="width:20%">Navy 20%</div>
+              <div class="bg-electric text-white grid place-items-center" style="width:14%">Blue 14%</div>
+              <div class="bg-tangerine text-white grid place-items-center" style="width:9%">CTA 9%</div>
+              <div class="bg-sunny grid place-items-center" style="width:6%">6%</div>
+              <div class="bg-lavender grid place-items-center" style="width:5%">5%</div>
+              <div class="bg-mint grid place-items-center" style="width:4%">4%</div>
+            </div>
+            <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-2 mt-5 text-sm text-navy-600">
+              <li><b>Orange</b> is reserved for booking &amp; conversion actions.</li>
+              <li><b>Blue</b> signals trust, links, selection and focus.</li>
+              <li><b>Yellow</b> is for highlights, promos and the “student driver” motif.</li>
+              <li><b>Mint</b> confirms success, safety and availability.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- TYPE -->
+        <section id="type" class="scroll-mt-28" data-reveal>
+          <h2 class="font-display font-bold text-title">Typography</h2>
+          <div class="grid md:grid-cols-3 gap-4 mt-6">
+            <div class="rounded-4xl bg-electric text-white p-6"><p class="font-display font-extrabold text-6xl">Aa</p><p class="font-bold mt-4">Bricolage Grotesque</p><p class="text-sm text-white/75">Display · 600–800 · tight tracking</p></div>
+            <div class="rounded-4xl bg-white shadow-card p-6"><p class="font-sans font-bold text-6xl">Aa</p><p class="font-bold mt-4">Plus Jakarta Sans</p><p class="text-sm text-navy-400">Body &amp; UI · 400–800</p></div>
+            <div class="rounded-4xl bg-navy text-white p-6"><p class="font-mono font-bold text-6xl">Aa</p><p class="font-bold mt-4">JetBrains Mono</p><p class="text-sm text-navy-300">Eyebrows, codes, data</p></div>
+          </div>
+          <div class="rounded-4xl bg-white shadow-card divide-y divide-navy/5 mt-4">
+            <div class="p-6 grid md:grid-cols-[160px_1fr] gap-2 items-baseline"><code class="text-xs font-mono text-navy-400">text-mega</code><p class="font-display font-extrabold text-mega">Road ready.</p></div>
+            <div class="p-6 grid md:grid-cols-[160px_1fr] gap-2 items-baseline"><code class="text-xs font-mono text-navy-400">text-display</code><p class="font-display font-bold text-display">Section headline</p></div>
+            <div class="p-6 grid md:grid-cols-[160px_1fr] gap-2 items-baseline"><code class="text-xs font-mono text-navy-400">text-title</code><p class="font-display font-bold text-title">Card &amp; sub-section title</p></div>
+            <div class="p-6 grid md:grid-cols-[160px_1fr] gap-2 items-baseline"><code class="text-xs font-mono text-navy-400">text-xl / lead</code><p class="text-xl text-navy-500">Lead paragraph for hero and intro copy, 18–20px.</p></div>
+            <div class="p-6 grid md:grid-cols-[160px_1fr] gap-2 items-baseline"><code class="text-xs font-mono text-navy-400">text-base</code><p>Body copy at 16px with relaxed leading for long-form content and FAQs.</p></div>
+            <div class="p-6 grid md:grid-cols-[160px_1fr] gap-2 items-baseline"><code class="text-xs font-mono text-navy-400">text-eyebrow</code><p class="font-mono text-eyebrow uppercase text-tangerine-600">Eyebrow label</p></div>
+          </div>
+        </section>
+
+        <!-- SHAPE -->
+        <section id="shape" class="scroll-mt-28" data-reveal>
+          <h2 class="font-display font-bold text-title">Radius, spacing &amp; depth</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-6">
+            <div class="bg-white shadow-card p-5 rounded-2xl"><p class="font-bold">2xl · 16px</p><p class="text-xs text-navy-400 mt-1">Inputs, chips, small tiles</p></div>
+            <div class="bg-white shadow-card p-5 rounded-3xl"><p class="font-bold">3xl · 24px</p><p class="text-xs text-navy-400 mt-1">Nested panels</p></div>
+            <div class="bg-white shadow-card p-5 rounded-4xl"><p class="font-bold">4xl · 32px</p><p class="text-xs text-navy-400 mt-1">Cards</p></div>
+            <div class="bg-white shadow-card p-5 rounded-5xl"><p class="font-bold">5xl · 44px</p><p class="text-xs text-navy-400 mt-1">Hero media, banners</p></div>
+            <div class="bg-white shadow-card p-5 rounded-full text-center"><p class="font-bold">full</p><p class="text-xs text-navy-400 mt-1">Buttons, pills</p></div>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+            <div class="rounded-4xl bg-white p-6 shadow-soft"><p class="font-bold">shadow-soft</p><p class="text-xs text-navy-400">Small floating UI</p></div>
+            <div class="rounded-4xl bg-white p-6 shadow-card"><p class="font-bold">shadow-card</p><p class="text-xs text-navy-400">Resting cards</p></div>
+            <div class="rounded-4xl bg-white p-6 shadow-lift"><p class="font-bold">shadow-lift</p><p class="text-xs text-navy-400">Hover, modals, bars</p></div>
+            <div class="rounded-4xl bg-tangerine text-white p-6 shadow-glow-orange"><p class="font-bold">glow-orange</p><p class="text-xs text-white/80">Primary CTA only</p></div>
+          </div>
+          <div class="rounded-4xl bg-white shadow-card p-6 mt-4">
+            <p class="font-bold">Spacing rhythm (4px base)</p>
+            <div class="mt-4 space-y-2 text-xs font-mono">
+              <div class="flex items-center gap-3"><span class="w-24 text-navy-400">2 · 8px</span><span class="h-3 rounded bg-electric" style="width:8px"></span></div>
+              <div class="flex items-center gap-3"><span class="w-24 text-navy-400">4 · 16px</span><span class="h-3 rounded bg-electric" style="width:16px"></span></div>
+              <div class="flex items-center gap-3"><span class="w-24 text-navy-400">6 · 24px</span><span class="h-3 rounded bg-electric" style="width:24px"></span></div>
+              <div class="flex items-center gap-3"><span class="w-24 text-navy-400">10 · 40px</span><span class="h-3 rounded bg-electric" style="width:40px"></span></div>
+              <div class="flex items-center gap-3"><span class="w-24 text-navy-400">20 · 80px</span><span class="h-3 rounded bg-tangerine" style="width:80px"></span><span class="text-navy-400">mobile section</span></div>
+              <div class="flex items-center gap-3"><span class="w-24 text-navy-400">28 · 112px</span><span class="h-3 rounded bg-tangerine" style="width:112px"></span><span class="text-navy-400">desktop section</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BUTTONS -->
+        <section id="buttons" class="scroll-mt-28" data-reveal>
+          <h2 class="font-display font-bold text-title">Buttons</h2>
+          <div class="rounded-4xl bg-white shadow-card p-6 sm:p-8 mt-6 space-y-6">
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="booking.html" class="btn btn-primary">Book a lesson <i data-lucide="arrow-right"></i></a>
+              <button type="button" class="btn btn-blue" data-toast-title="Secondary action" data-toast-msg="Blue buttons handle confirm & continue steps.">Continue</button>
+              <button type="button" class="btn btn-dark" data-toast-title="Dark button" data-toast-msg="Used for neutral, high-contrast actions.">Book this program</button>
+              <button type="button" class="btn btn-ghost" data-toast-title="Ghost button" data-toast-msg="Low-emphasis alternatives like “Details”.">Details</button>
+              <button type="button" class="btn btn-light" data-toast-title="Light button" data-toast-msg="For use on colored backgrounds.">Light</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" class="btn btn-primary btn-sm" data-demo-loading>Small · try me</button>
+              <button type="button" class="btn btn-primary" data-demo-loading>Default · try me</button>
+              <button type="button" class="btn btn-primary btn-lg" data-demo-loading>Large · try me</button>
+              <button type="button" class="btn btn-primary" disabled>Disabled</button>
+            </div>
+            <div class="rounded-3xl bg-navy p-5 flex flex-wrap gap-3">
+              <button type="button" class="btn btn-light" data-toast-title="On dark" data-toast-msg="Light & ghost-light variants on navy.">Light</button>
+              <button type="button" class="btn btn-ghost-light" data-toast-title="On dark" data-toast-msg="Ghost-light for secondary actions on navy or orange.">Ghost light</button>
+              <button type="button" class="btn btn-primary" data-toast-title="On dark" data-toast-msg="Orange stays the booking color everywhere.">Primary</button>
+            </div>
+            <p class="text-sm text-navy-500">Rule: one orange button per view region. It always means “move toward a booking”.</p>
+          </div>
+        </section>
+
+        <!-- FORMS -->
+        <section id="forms" class="scroll-mt-28" data-reveal>
+          <h2 class="font-display font-bold text-title">Forms &amp; selection</h2>
+          <div class="rounded-4xl bg-white shadow-card p-6 sm:p-8 mt-6 grid md:grid-cols-2 gap-5">
+            <div><label for="ds-name" class="text-sm font-bold">Full name</label><input id="ds-name" class="field mt-1.5" placeholder="Jordan Taylor"></div>
+            <div><label for="ds-city" class="text-sm font-bold">Preferred location</label><select id="ds-city" class="field mt-1.5" data-ds-cities></select></div>
+            <div><label for="ds-email" class="text-sm font-bold">Email (invalid state)</label><input id="ds-email" class="field is-invalid mt-1.5" value="jordan@" aria-invalid="true"><p class="text-xs text-red-600 mt-1.5">Enter a valid email address.</p></div>
+            <div><label for="ds-msg" class="text-sm font-bold">Message</label><textarea id="ds-msg" rows="1" class="field mt-1.5" placeholder="Tell us about your experience"></textarea></div>
+            <div class="md:col-span-2">
+              <p class="text-sm font-bold">Chips (filters)</p>
+              <div class="flex flex-wrap gap-2 mt-2" data-ds-chips>
+                <button type="button" class="px-4 py-2 rounded-full text-sm font-bold bg-navy text-white">All</button>
+                <button type="button" class="px-4 py-2 rounded-full text-sm font-bold bg-cloud text-navy-500 hover:text-navy">Teens</button>
+                <button type="button" class="px-4 py-2 rounded-full text-sm font-bold bg-cloud text-navy-500 hover:text-navy">Adults</button>
+                <button type="button" class="px-4 py-2 rounded-full text-sm font-bold bg-cloud text-navy-500 hover:text-navy">Specialty</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BOOKING COMPONENTS -->
+        <section id="booking" class="scroll-mt-28" data-reveal>
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <h2 class="font-display font-bold text-title">Booking components</h2>
+            <span class="rounded-full bg-tangerine-50 text-tangerine-700 px-3 py-1.5 text-xs font-bold">Centerpiece of the product</span>
+          </div>
+          <p class="text-navy-500 mt-2 max-w-2xl">The pieces that make up the multi-step booking flow. Selected state is always <b class="text-electric">blue</b> (or <b class="text-tangerine-600">orange</b> for the final chosen time), with a check mark, never color alone.</p>
+          <div class="grid lg:grid-cols-[1.4fr_1fr] gap-4 mt-6">
+            <div class="rounded-4xl bg-white shadow-card p-6 space-y-7">
+              <div>
+                <p class="text-sm font-bold mb-3">Progress stepper</p>
+                <ol class="flex items-center gap-2 text-xs font-bold">
+                  <li class="flex items-center gap-2"><span class="grid place-items-center w-8 h-8 rounded-full bg-mint text-mint-800"><i data-lucide="check" class="w-4 h-4"></i></span><span class="hidden sm:inline">Program</span></li>
+                  <li class="flex-1 h-1 rounded-full bg-mint"></li>
+                  <li class="flex items-center gap-2"><span class="grid place-items-center w-8 h-8 rounded-full bg-mint text-mint-800"><i data-lucide="check" class="w-4 h-4"></i></span><span class="hidden sm:inline">Location</span></li>
+                  <li class="flex-1 h-1 rounded-full bg-electric"></li>
+                  <li class="flex items-center gap-2"><span class="grid place-items-center w-8 h-8 rounded-full bg-electric text-white ring-4 ring-electric-100">3</span><span>Instructor</span></li>
+                  <li class="flex-1 h-1 rounded-full bg-navy-100"></li>
+                  <li class="flex items-center gap-2 text-navy-300"><span class="grid place-items-center w-8 h-8 rounded-full bg-navy-50">4</span></li>
+                </ol>
+              </div>
+              <div>
+                <p class="text-sm font-bold mb-3">Date selector</p>
+                <div class="grid grid-cols-5 sm:grid-cols-7 gap-2 text-center" data-ds-dates></div>
+              </div>
+              <div>
+                <p class="text-sm font-bold mb-3">Time slots</p>
+                <div class="grid grid-cols-3 sm:grid-cols-5 gap-2" data-ds-slots></div>
+              </div>
+              <div>
+                <p class="text-sm font-bold mb-3">Selectable option card</p>
+                <div class="grid sm:grid-cols-2 gap-2">
+                  <div class="flex items-center gap-3 rounded-2xl bg-electric-50 ring-2 ring-electric p-3"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&crop=faces&w=96&h=96&q=80" alt="" class="w-11 h-11 rounded-xl object-cover"><div class="flex-1"><p class="text-sm font-bold">Marcus Reed</p><p class="text-xs text-navy-400">★ 4.98 · Teen specialist</p></div><span class="grid place-items-center w-6 h-6 rounded-full bg-electric text-white"><i data-lucide="check" class="w-3.5 h-3.5"></i></span></div>
+                  <div class="flex items-center gap-3 rounded-2xl bg-cloud ring-2 ring-transparent p-3"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&crop=faces&w=96&h=96&q=80" alt="" class="w-11 h-11 rounded-xl object-cover"><div class="flex-1"><p class="text-sm font-bold">Sofia Marino</p><p class="text-xs text-navy-400">★ 4.97 · EN / IT</p></div><span class="w-6 h-6 rounded-full ring-2 ring-navy/15"></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="rounded-4xl bg-navy text-white p-6 h-fit">
+              <p class="font-mono text-eyebrow uppercase text-sunny">Booking summary</p>
+              <p class="font-display font-bold text-2xl mt-3">Road Test Prep</p>
+              <dl class="mt-5 space-y-3 text-sm">
+                <div class="flex justify-between"><dt class="text-navy-300">Location</dt><dd class="font-semibold">Austin, TX</dd></div>
+                <div class="flex justify-between"><dt class="text-navy-300">Instructor</dt><dd class="font-semibold">Walt Henderson</dd></div>
+                <div class="flex justify-between"><dt class="text-navy-300">First lesson</dt><dd class="font-semibold">Tue, Nov 10 · 4:00 PM</dd></div>
+                <div class="flex justify-between"><dt class="text-navy-300">Promo ROAD20</dt><dd class="font-semibold text-sunny">−$21</dd></div>
+              </dl>
+              <div class="my-5 border-t-2 border-dashed border-white/15"></div>
+              <div class="flex items-end justify-between"><p class="text-sm text-navy-300">Total</p><p class="font-display font-extrabold text-4xl">$528</p></div>
+              <button type="button" class="btn btn-primary w-full mt-5" data-toast-title="Summary panel" data-toast-msg="In the wizard this panel stays sticky on desktop and collapses into a bottom sheet on mobile.">Continue <i data-lucide="arrow-right"></i></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARDS -->
+        <section id="cards" class="scroll-mt-28" data-reveal>
+          <h2 class="font-display font-bold text-title">Cards</h2>
+          <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5 mt-6" data-ds-cards></div>
+        </section>
+
+        <!-- FEEDBACK -->
+        <section id="feedback" class="scroll-mt-28" data-reveal>
+          <h2 class="font-display font-bold text-title">Feedback: toasts, modals, loading</h2>
+          <div class="grid md:grid-cols-2 gap-4 mt-6">
+            <div class="rounded-4xl bg-white shadow-card p-6">
+              <p class="font-bold">Toast notifications</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <button type="button" class="btn btn-sm bg-mint-100 text-mint-800" data-ds-toast="success">Success</button>
+                <button type="button" class="btn btn-sm bg-electric-50 text-electric" data-ds-toast="info">Info</button>
+                <button type="button" class="btn btn-sm bg-sunny-100 text-sunny-700" data-ds-toast="warning">Warning</button>
+                <button type="button" class="btn btn-sm bg-red-50 text-red-600" data-ds-toast="error">Error</button>
+              </div>
+              <p class="font-bold mt-6">Modal dialog</p>
+              <button type="button" class="btn btn-dark btn-sm mt-3" data-modal-open="login">Open login modal</button>
+            </div>
+            <div class="rounded-4xl bg-white shadow-card p-6">
+              <p class="font-bold">Loading indicators</p>
+              <div class="flex items-center gap-4 mt-4 text-electric"><span class="spinner"></span><span class="spinner text-tangerine" style="width:1.6em;height:1.6em"></span><span class="text-sm text-navy-500">Spinner (buttons, inline)</span></div>
+              <div class="mt-5 flex gap-3">
+                <div class="skeleton w-14 h-14 rounded-2xl"></div>
+                <div class="flex-1 space-y-2 pt-1"><div class="skeleton h-3 rounded-full w-3/4"></div><div class="skeleton h-3 rounded-full w-1/2"></div><div class="skeleton h-3 rounded-full w-2/3"></div></div>
+              </div>
+              <p class="text-xs text-navy-400 mt-3">Skeleton (async lists, slot loading)</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ICONS -->
+        <section id="icons" class="scroll-mt-28" data-reveal>
+          <h2 class="font-display font-bold text-title">Iconography</h2>
+          <p class="text-navy-500 mt-2">Lucide icons at 2px stroke, set inside tinted rounded tiles. Tile color follows the section’s lead hue.</p>
+          <div class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-3 mt-6" data-ds-icons></div>
+        </section>
+
+        <!-- MOTION -->
+        <section id="motion" class="scroll-mt-28" data-reveal>
+          <h2 class="font-display font-bold text-title">Motion</h2>
+          <div class="grid md:grid-cols-[1fr_1.1fr] gap-4 mt-6">
+            <div class="rounded-4xl bg-white shadow-card p-6">
+              <ul class="space-y-3 text-sm">
+                <li class="flex justify-between gap-4"><span><b>Reveal</b> · scroll-in</span><code class="font-mono text-xs text-navy-400">1.0s power3.out · y 50</code></li>
+                <li class="flex justify-between gap-4"><span><b>Stagger</b> · card groups</span><code class="font-mono text-xs text-navy-400">0.08s step</code></li>
+                <li class="flex justify-between gap-4"><span><b>Pop</b> · badges, floating UI</span><code class="font-mono text-xs text-navy-400">0.8s back.out(1.8)</code></li>
+                <li class="flex justify-between gap-4"><span><b>Micro</b> · hover &amp; state</span><code class="font-mono text-xs text-navy-400">0.3s · CSS</code></li>
+                <li class="flex justify-between gap-4"><span><b>Idle float</b></span><code class="font-mono text-xs text-navy-400">2.6–3.6s sine yoyo</code></li>
+              </ul>
+              <p class="text-sm text-navy-500 mt-5">All motion is disabled under <code class="font-mono text-xs">prefers-reduced-motion</code>, and nothing ever blocks input.</p>
+            </div>
+            <div class="rounded-4xl bg-lavender p-6 flex flex-col">
+              <div class="flex-1 grid grid-cols-3 gap-3 items-center min-h-[140px]" data-ds-motion>
+                <div class="h-20 rounded-3xl bg-electric"></div><div class="h-20 rounded-3xl bg-tangerine"></div><div class="h-20 rounded-3xl bg-sunny"></div>
+              </div>
+              <button type="button" class="btn btn-dark btn-sm self-start mt-4" data-ds-replay><i data-lucide="play"></i>Replay stagger</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div data-component="footer"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.454.0/dist/umd/lucide.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/booking.js"></script>
+  <script>
+    /* Page-specific demos for the design system */
+    document.addEventListener('DOMContentLoaded', () => {
+      const D = window.DW_DATA, $ = DW.$, $$ = DW.$$;
+      $('[data-logo-light]').innerHTML = DW.logo();
+      $('[data-logo-dark]').innerHTML = DW.logo(true);
+
+      const swatches = [
+        ['Electric Blue', '#3155F5', 'bg-electric text-white', 'Trust, links, selection'],
+        ['Vibrant Orange', '#FF7138', 'bg-tangerine text-white', 'Booking & conversion'],
+        ['Sunshine Yellow', '#FFD84D', 'bg-sunny', 'Highlights & promos'],
+        ['Fresh Mint', '#A8E6CF', 'bg-mint', 'Success & safety'],
+        ['Deep Navy', '#101B35', 'bg-navy text-white', 'Text & dark sections'],
+        ['Off White', '#F8F9FC', 'bg-cloud ring-1 ring-inset ring-navy/10', 'Page background'],
+        ['Soft Lavender', '#EAE7FF', 'bg-lavender', 'Calm supporting surfaces']
+      ];
+      $('[data-swatches]').innerHTML = swatches.map(([n, hex, cls, role]) => `
+        <button type="button" data-copy-hex="${hex}" class="group text-left rounded-4xl bg-white shadow-card p-2 hover:shadow-lift transition-shadow">
+          <span class="block h-28 rounded-[1.6rem] ${cls} p-4 font-mono text-xs font-bold">${hex}</span>
+          <span class="block px-3 pt-3 pb-2"><span class="block font-bold">${n}</span><span class="block text-xs text-navy-400 mt-0.5">${role}</span></span>
+        </button>`).join('');
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-copy-hex]'); if (!b) return;
+        const hex = b.dataset.copyHex;
+        (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(hex) : Promise.resolve()).finally(() => DW.toast({ title: `${hex} copied`, message: 'Color token copied to clipboard.', type: 'info' }));
+      });
+
+      $('[data-ds-cities]').innerHTML = D.locations.map((l) => `<option>${l.city}, ${l.state}</option>`).join('');
+      $$('[data-ds-chips] button').forEach((b, i, all) => b.addEventListener('click', () => all.forEach((o) => {
+        const on = o === b; o.classList.toggle('bg-navy', on); o.classList.toggle('text-white', on); o.classList.toggle('bg-cloud', !on); o.classList.toggle('text-navy-500', !on);
+      })));
+
+      const today = new Date();
+      $('[data-ds-dates]').innerHTML = Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+        const off = i === 4;
+        return `<button type="button" data-ds-date ${off ? 'disabled' : ''} class="rounded-2xl py-2.5 ${i === 1 ? 'bg-electric text-white' : 'bg-cloud'} ${off ? 'opacity-40 cursor-not-allowed' : 'hover:ring-2 hover:ring-electric'} ${i > 4 ? 'hidden sm:block' : ''}"><span class="block text-[0.65rem] font-bold uppercase opacity-70">${d.toLocaleDateString('en-US', { weekday: 'short' })}</span><span class="block font-display font-bold text-lg ${off ? 'line-through' : ''}">${d.getDate()}</span></button>`;
+      }).join('');
+      $('[data-ds-dates]').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-ds-date]:not([disabled])'); if (!b) return;
+        $$('[data-ds-date]').forEach((o) => { const on = o === b; o.classList.toggle('bg-electric', on); o.classList.toggle('text-white', on); if (!o.disabled) o.classList.toggle('bg-cloud', !on); });
+      });
+      const slots = DWBooking.TIMES.slice(2, 7);
+      $('[data-ds-slots]').innerHTML = slots.map((t, i) => i === 1
+        ? `<button type="button" disabled class="rounded-2xl bg-cloud/60 py-3 text-sm font-semibold text-navy-300 line-through">${t}</button>`
+        : `<button type="button" data-ds-slot class="rounded-2xl ${i === 3 ? 'bg-tangerine text-white' : 'bg-cloud'} py-3 text-sm font-bold hover:ring-2 hover:ring-electric">${t}</button>`).join('');
+      $('[data-ds-slots]').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-ds-slot]'); if (!b) return;
+        $$('[data-ds-slot]').forEach((o) => { const on = o === b; o.classList.toggle('bg-tangerine', on); o.classList.toggle('text-white', on); o.classList.toggle('bg-cloud', !on); });
+      });
+
+      $('[data-ds-cards]').innerHTML = DW.programCard(D.programs[5]) + DW.instructorCard(D.instructors[0]) + `
+        <div class="rounded-[2rem] bg-white shadow-card p-7 flex flex-col">
+          <span class="grid place-items-center w-11 h-11 rounded-2xl bg-mint-100 text-mint-800"><i data-lucide="badge-check" class="w-5 h-5"></i></span>
+          <p class="text-sm text-navy-400 mt-5">Stat card</p>
+          <p class="font-display font-extrabold text-5xl tracking-tight mt-1">98<span class="text-mint-700">%</span></p>
+          <p class="text-sm text-navy-500 mt-2">Pass satisfaction</p>
+          <div class="mt-auto pt-8 rounded-3xl bg-sunny p-5">
+            <p class="font-mono text-eyebrow uppercase">Promo card</p>
+            <p class="font-display font-bold text-xl mt-2">20% off your first lesson</p>
+          </div>
+        </div>`;
+
+      const icons = ['car-front', 'route', 'map-pin', 'calendar-check', 'clock', 'shield-check', 'graduation-cap', 'user-check', 'star', 'badge-check', 'clipboard-check', 'traffic-cone', 'gauge', 'languages', 'heart-handshake', 'phone'];
+      const tints = ['electric', 'tangerine', 'mint', 'sunny', 'lavender', 'navy'];
+      $('[data-ds-icons]').innerHTML = icons.map((n, i) => `<div class="rounded-3xl bg-white shadow-card p-3 text-center"><span class="mx-auto grid place-items-center w-11 h-11 rounded-2xl ${DW.tint[tints[i % tints.length]]}"><i data-lucide="${n}" class="w-5 h-5"></i></span><span class="block text-[0.6rem] font-mono text-navy-400 mt-2 truncate">${n}</span></div>`).join('');
+
+      const msgs = {
+        success: ['Lesson booked', 'Tue, Nov 10 at 4:00 PM with Marcus Reed.'],
+        info: ['Reminder set', 'We’ll text you 2 hours before pickup.'],
+        warning: ['Slot almost gone', 'Only one 4:00 PM slot left in Brooklyn.'],
+        error: ['Payment not connected', 'This prototype does not process payments.']
+      };
+      $$('[data-ds-toast]').forEach((b) => b.addEventListener('click', () => { const [t, m] = msgs[b.dataset.dsToast]; DW.toast({ title: t, message: m, type: b.dataset.dsToast }); }));
+
+      $$('[data-demo-loading]').forEach((b) => b.addEventListener('click', () => { DW.buttonLoading(b, true, 'Loading…'); setTimeout(() => DW.buttonLoading(b, false), 1400); }));
+
+      $('[data-ds-replay]').addEventListener('click', () => {
+        if (!DW.motion()) return DW.toast({ title: 'Reduced motion is on', message: 'Animations are disabled to respect your system setting.', type: 'info' });
+        gsap.fromTo('[data-ds-motion] > *', { y: 40, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.8, stagger: 0.08, ease: 'back.out(1.8)' });
+      });
+      DW.icons();
+    });
+  </script>
+  <script src="assets/js/animations.js"></script>
+</body>
+</html>

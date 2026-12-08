@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DRIVEWAVE Driving Academy | Driving Lessons in 7 US Cities</title>
+  <meta name="description" content="Certified driving instructors, dual-control cars and door-to-door pickup in 7 US cities. Book teen driver ed, adult lessons and road test prep online.">
+  <meta name="theme-color" content="#111A2E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23D94A12'/%3E%3Cpath d='M14 6 8 34M26 6l6 28' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M20 9v4M20 19v4M20 29v3' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=2000&q=80">
+
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body data-page="home" data-header="overlay" class="bg-cloud font-sans text-navy antialiased overflow-x-hidden">
+  <div data-component="header"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/components.js"></script>
+
+  <main id="main">
+
+    <!-- =====================================================================
+         HERO: full-bleed photo, copy sits on the dark side of the frame
+         ===================================================================== -->
+    <section class="hero flex flex-col" aria-labelledby="hero-title" data-hero>
+      <div class="hero-media" data-hero-media>
+        <img data-hero-img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=2000&q=80"
+             alt="A driver's hands on the steering wheel at dusk, city lights blurred through the windshield" fetchpriority="high">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="relative flex-1 flex items-end max-w-site w-full mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-10 sm:pb-12" data-hero-copy>
+        <div class="max-w-[54rem]">
+          <p class="kicker text-white/85" data-hero-fade><span><span class="text-sunny">DRIVEWAVE Driving Academy</span> · 7 US cities<span class="hidden sm:inline"> · since 2014</span></span></p>
+
+          <h1 id="hero-title" class="font-display font-extrabold text-mega mt-6">
+            <span class="hero-line" data-hero-line><span>Learn to drive</span></span>
+            <span class="hero-line" data-hero-line><span>with someone <span class="rotator text-sunny" data-rotator><span class="rotator-word">calm</span><span class="rotator-word" aria-hidden="true">patient</span><span class="rotator-word" aria-hidden="true">kind</span><span class="rotator-word" aria-hidden="true">local</span></span></span></span>
+            <span class="hero-line" data-hero-line><span>in the next seat.</span></span>
+          </h1>
+
+          <p class="mt-7 text-lg sm:text-xl text-white/85 leading-relaxed max-w-xl" data-hero-fade>
+            State-certified instructors, dual-control cars and free pickup from home or school. Teen driver ed, adult lessons and road test prep, booked online in two minutes.
+          </p>
+
+          <div class="mt-9 flex flex-col sm:flex-row gap-3" data-hero-fade>
+            <a href="booking.html" class="btn btn-primary btn-lg" data-magnetic>Book your first lesson <i data-lucide="arrow-right"></i></a>
+            <a href="#programs" class="btn btn-ghost-light btn-lg">See programs &amp; prices</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- stats strip -->
+      <div class="relative max-w-site w-full mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="h-px bg-white/25 origin-left" data-hero-rule></div>
+        <dl class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6 py-7 sm:py-8">
+          <div data-hero-stat>
+            <dt class="text-sm text-white/70">New drivers licensed</dt>
+            <dd class="font-display font-bold text-3xl sm:text-4xl mt-1"><span data-count="15000" data-format="comma">15,000</span>+</dd>
+          </div>
+          <div data-hero-stat>
+            <dt class="text-sm text-white/70">Average rating, 3,200+ reviews</dt>
+            <dd class="font-display font-bold text-3xl sm:text-4xl mt-1"><span data-count="4.9" data-decimals="1">4.9</span><span class="text-white/60 text-2xl"> / 5</span></dd>
+          </div>
+          <div data-hero-stat>
+            <dt class="text-sm text-white/70">Certified instructors</dt>
+            <dd class="font-display font-bold text-3xl sm:text-4xl mt-1"><span data-count="25">25</span>+</dd>
+          </div>
+          <div data-hero-stat>
+            <dt class="text-sm text-white/70">Lessons every day</dt>
+            <dd class="font-display font-bold text-3xl sm:text-4xl mt-1">6am–9pm</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         QUICK BOOK
+         ===================================================================== -->
+    <section class="bg-white border-b border-navy-100" aria-labelledby="quickbook-title">
+      <div data-quickbook class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <div class="grid lg:grid-cols-[17rem_1fr] gap-6 lg:gap-10 items-center">
+          <div>
+            <h2 id="quickbook-title" class="font-display font-bold text-2xl">Check open lesson times</h2>
+            <p class="text-navy-500 mt-1.5 text-[0.98rem]">Pick a program, city and day to see real-time slots.</p>
+          </div>
+
+          <form data-quickbook-form class="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_auto]" novalidate>
+            <label class="relative block">
+              <span class="block text-sm font-semibold text-navy-600 mb-1.5">Program</span>
+              <select name="program" class="field" data-qb-program></select>
+            </label>
+            <label class="relative block">
+              <span class="block text-sm font-semibold text-navy-600 mb-1.5">City</span>
+              <select name="location" class="field" data-qb-location></select>
+            </label>
+            <label class="relative block">
+              <span class="block text-sm font-semibold text-navy-600 mb-1.5">Preferred date</span>
+              <select name="date" class="field" data-qb-date></select>
+            </label>
+            <button type="submit" class="btn btn-dark self-end h-[54px] sm:col-span-2 lg:col-span-1 px-7" data-qb-submit>
+              <span data-qb-label class="inline-flex items-center gap-2"><i data-lucide="search"></i>Find times</span>
+            </button>
+          </form>
+        </div>
+
+        <div data-qb-results class="hidden" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         WHY: split layout, photo + numbered reasons
+         ===================================================================== -->
+        <section id="why" class="relative py-16 sm:py-20 lg:py-24 scroll-mt-24" aria-labelledby="why-title">
+      <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="kicker text-navy" data-num="01" data-reveal>Why DRIVEWAVE</p>
+        <div class="mt-5 grid lg:grid-cols-[1.2fr_1fr] gap-6 lg:gap-16 items-end">
+          <h2 id="why-title" class="font-display font-bold text-display" data-words>Safer cars, patient teachers and no surprises on the bill.</h2>
+          <p class="text-lg text-navy-500 leading-relaxed" data-reveal>We care about the things families ask us first: who sits in the passenger seat, what car you learn in, and what happened on every drive.</p>
+        </div>
+
+        <div class="mt-10 lg:mt-12 lg:grid lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+          <!-- sticky photo stage -->
+          <div class="sticky top-[84px] lg:top-24 z-10 h-[44vh] lg:h-[calc(100vh-9rem)] max-h-[620px] self-start w-full">
+            <div class="relative h-full rounded-2xl overflow-hidden bg-navy-950" data-reveal="clip">
+              <div data-story-slide class="story-slide absolute inset-0" data-active="true">
+                <img src="https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=1400&q=80" alt="A silver dual-control hybrid SUV parked on a sunny street" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent"></div>
+                <div data-story-card class="absolute left-4 bottom-4 sm:left-6 sm:bottom-6 w-[min(320px,calc(100%-2rem))] rounded-xl bg-white p-5 shadow-lift">
+                  <p class="text-sm font-semibold text-navy-500">Every lesson car</p>
+                  <ul class="mt-3 space-y-2 text-[0.95rem] font-medium">
+                    <li class="flex items-center gap-2.5"><i data-lucide="octagon-alert" class="w-4 h-4 text-tangerine"></i>Instructor-side brake</li>
+                    <li class="flex items-center gap-2.5"><i data-lucide="scan-eye" class="w-4 h-4 text-tangerine"></i>360° cameras and extra mirrors</li>
+                    <li class="flex items-center gap-2.5"><i data-lucide="wrench" class="w-4 h-4 text-tangerine"></i>Inspected every morning</li>
+                  </ul>
+                </div>
+              </div>
+              <div data-story-slide class="story-slide absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1541443131876-44b03de101c5?auto=format&fit=crop&w=1400&q=80" alt="A blue car in an empty practice parking lot" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent"></div>
+                <div data-story-card class="absolute left-4 bottom-4 sm:left-6 sm:bottom-6 w-[min(330px,calc(100%-2rem))] rounded-xl bg-white p-5 shadow-lift">
+                  <div class="flex items-center justify-between text-sm"><b>Maddie’s lesson 4 report</b><span class="text-navy-500">6:12 PM</span></div>
+                  <div class="mt-4 space-y-3 text-sm">
+                    <div><div class="flex justify-between mb-1.5"><span>Steering control</span><b>92%</b></div><div class="h-1.5 rounded-full bg-navy-100"><div class="h-full rounded-full bg-navy" style="width:92%"></div></div></div>
+                    <div><div class="flex justify-between mb-1.5"><span>Lane changes</span><b>78%</b></div><div class="h-1.5 rounded-full bg-navy-100"><div class="h-full rounded-full bg-navy" style="width:78%"></div></div></div>
+                    <div><div class="flex justify-between mb-1.5"><span>Parallel parking</span><b>61%</b></div><div class="h-1.5 rounded-full bg-navy-100"><div class="h-full rounded-full bg-tangerine" style="width:61%"></div></div></div>
+                  </div>
+                </div>
+              </div>
+              <div data-story-slide class="story-slide absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1400&q=80" alt="A small blue car parked outside a stone house" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent"></div>
+                <div data-story-card class="absolute left-4 bottom-4 sm:left-6 sm:bottom-6 w-[min(320px,calc(100%-2rem))] rounded-xl bg-white p-5 shadow-lift">
+                  <p class="flex items-center gap-2 text-sm font-semibold text-mint-700"><i data-lucide="circle-check" class="w-4 h-4"></i>Pickup confirmed</p>
+                  <p class="font-display font-bold text-2xl mt-2">Tue · 4:30 PM</p>
+                  <p class="text-navy-500 mt-1">Lincoln High School, front gate</p>
+                  <p class="text-sm mt-3 pt-3 border-t border-navy-100">Marcus · silver hybrid SUV</p>
+                </div>
+              </div>
+              <div data-story-slide class="story-slide absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1465447142348-e9952c393450?auto=format&fit=crop&w=1400&q=80" alt="Aerial view of a busy highway interchange" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent"></div>
+                <div data-story-card class="absolute left-4 bottom-4 sm:left-6 sm:bottom-6 w-[min(320px,calc(100%-2rem))] rounded-xl bg-white p-5 shadow-lift">
+                  <p class="text-sm font-semibold text-navy-500">Road test result</p>
+                  <p class="font-display font-extrabold text-3xl mt-1 text-mint-700">Passed</p>
+                  <p class="text-navy-500 mt-1">If not, your retest prep lesson is on us.</p>
+                </div>
+              </div>
+
+              <p class="absolute right-5 top-4 font-display font-bold text-white text-lg tabular-nums overflow-hidden"><span data-story-count class="inline-block">01</span><span class="text-white/60"> / 04</span></p>
+            </div>
+          </div>
+
+          <!-- reasons -->
+          <div class="relative pl-6 lg:pl-10 mt-6 lg:mt-0">
+            <div class="absolute left-0 top-0 bottom-0 w-px bg-navy-200" aria-hidden="true"><div data-story-rail class="w-full h-full bg-tangerine origin-top transition-transform duration-700" style="transform:scaleY(.25)"></div></div>
+            <ol data-story-list>
+              <li data-story-item class="story-item py-10 lg:min-h-[44vh] flex flex-col justify-center" data-active="true">
+                <p class="font-display font-bold text-tangerine-600">01</p>
+                <h3 class="font-display font-bold text-[1.85rem] sm:text-4xl leading-tight tracking-tight mt-3">Dual-control cars, always.</h3>
+                <p class="text-lg text-navy-500 mt-4 leading-relaxed max-w-md">Late-model automatic hybrids with an instructor-side brake. If something surprises you, the person next to you can stop the car.</p>
+                <dl class="mt-7 grid grid-cols-3 gap-4 max-w-md pt-6 border-t border-navy-200"><div><dt class="sr-only">model years</dt><dd class="font-display font-bold text-2xl">2024+</dd><dd class="text-sm text-navy-500 mt-0.5">model years</dd></div><div><dt class="sr-only">cameras</dt><dd class="font-display font-bold text-2xl">360°</dd><dd class="text-sm text-navy-500 mt-0.5">cameras</dd></div><div><dt class="sr-only">inspection</dt><dd class="font-display font-bold text-2xl">Daily</dd><dd class="text-sm text-navy-500 mt-0.5">inspection</dd></div></dl>
+              </li>
+              <li data-story-item class="story-item py-10 lg:min-h-[44vh] flex flex-col justify-center">
+                <p class="font-display font-bold text-tangerine-600">02</p>
+                <h3 class="font-display font-bold text-[1.85rem] sm:text-4xl leading-tight tracking-tight mt-3">Parents see every lesson.</h3>
+                <p class="text-lg text-navy-500 mt-4 leading-relaxed max-w-md">A short skill-by-skill report lands in your inbox minutes after each drive, with a practice plan for the weekend.</p>
+                <dl class="mt-7 grid grid-cols-3 gap-4 max-w-md pt-6 border-t border-navy-200"><div><dt class="sr-only">after each drive</dt><dd class="font-display font-bold text-2xl">5 min</dd><dd class="text-sm text-navy-500 mt-0.5">after each drive</dd></div><div><dt class="sr-only">skills tracked</dt><dd class="font-display font-bold text-2xl">12</dd><dd class="text-sm text-navy-500 mt-0.5">skills tracked</dd></div><div><dt class="sr-only">with teen plans</dt><dd class="font-display font-bold text-2xl">Free</dd><dd class="text-sm text-navy-500 mt-0.5">with teen plans</dd></div></dl>
+              </li>
+              <li data-story-item class="story-item py-10 lg:min-h-[44vh] flex flex-col justify-center">
+                <p class="font-display font-bold text-tangerine-600">03</p>
+                <h3 class="font-display font-bold text-[1.85rem] sm:text-4xl leading-tight tracking-tight mt-3">We pick you up.</h3>
+                <p class="text-lg text-navy-500 mt-4 leading-relaxed max-w-md">From home, school or work, free inside each city’s pickup zone. Lessons run 7 days a week, 6am to 9pm, in six languages.</p>
+                <dl class="mt-7 grid grid-cols-3 gap-4 max-w-md pt-6 border-t border-navy-200"><div><dt class="sr-only">days a week</dt><dd class="font-display font-bold text-2xl">7</dd><dd class="text-sm text-navy-500 mt-0.5">days a week</dd></div><div><dt class="sr-only">lesson hours</dt><dd class="font-display font-bold text-2xl">6am–9pm</dd><dd class="text-sm text-navy-500 mt-0.5">lesson hours</dd></div><div><dt class="sr-only">languages</dt><dd class="font-display font-bold text-2xl">6</dd><dd class="text-sm text-navy-500 mt-0.5">languages</dd></div></dl>
+              </li>
+              <li data-story-item class="story-item py-10 lg:min-h-[44vh] flex flex-col justify-center">
+                <p class="font-display font-bold text-tangerine-600">04</p>
+                <h3 class="font-display font-bold text-[1.85rem] sm:text-4xl leading-tight tracking-tight mt-3">Ready for test day.</h3>
+                <p class="text-lg text-navy-500 mt-4 leading-relaxed max-w-md">Mock tests on the real routes near your testing center. Didn’t pass? Road Test and Unlimited packages include a free retest lesson.</p>
+                <dl class="mt-7 grid grid-cols-3 gap-4 max-w-md pt-6 border-t border-navy-200"><div><dt class="sr-only">pass first try</dt><dd class="font-display font-bold text-2xl">92%</dd><dd class="text-sm text-navy-500 mt-0.5">pass first try</dd></div><div><dt class="sr-only">mock tests</dt><dd class="font-display font-bold text-2xl">2</dd><dd class="text-sm text-navy-500 mt-0.5">mock tests</dd></div><div><dt class="sr-only">retest lesson</dt><dd class="font-display font-bold text-2xl">$0</dd><dd class="text-sm text-navy-500 mt-0.5">retest lesson</dd></div></dl>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PROGRAMS
+         ===================================================================== -->
+    <section id="programs" class="bg-white py-16 sm:py-20 lg:py-24 scroll-mt-20" aria-labelledby="programs-title">
+      <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-[1fr_auto] gap-8 items-end">
+          <div>
+            <p class="kicker text-navy" data-num="02" data-reveal>Programs</p>
+            <h2 id="programs-title" class="font-display font-bold text-display mt-5 max-w-2xl" data-words>A program for every first time behind the wheel.</h2>
+          </div>
+          <div data-reveal role="tablist" aria-label="Filter programs" class="flex gap-1 overflow-x-auto no-scrollbar rounded-xl bg-cloud p-1 -mx-1 lg:mx-0" data-program-filters>
+            <button role="tab" type="button" aria-selected="true" data-filter="popular" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-lg text-[0.95rem] font-semibold transition-colors">Most popular</button>
+            <button role="tab" type="button" aria-selected="false" data-filter="teens" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-lg text-[0.95rem] font-semibold transition-colors">For teens</button>
+            <button role="tab" type="button" aria-selected="false" data-filter="adults" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-lg text-[0.95rem] font-semibold transition-colors">For adults</button>
+            <button role="tab" type="button" aria-selected="false" data-filter="specialty" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-lg text-[0.95rem] font-semibold transition-colors">Specialty</button>
+          </div>
+        </div>
+
+        <div data-program-grid class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         HOW IT WORKS: booking flow preview (pinned on desktop)
+         ===================================================================== -->
+    <section id="how" class="relative bg-navy text-white overflow-hidden scroll-mt-20" aria-labelledby="how-title" data-how>
+      <div data-how-pin class="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-16 lg:min-h-screen lg:flex lg:items-center">
+        <div class="grid lg:grid-cols-[1.05fr_1fr] gap-14 lg:gap-20 items-center w-full">
+          <div>
+            <p class="kicker text-white" data-num="03" data-reveal>How it works</p>
+            <h2 id="how-title" class="font-display font-bold text-display mt-5" data-words>Booked in two minutes. <span class="text-navy-300">Licensed in weeks.</span></h2>
+
+            <ol class="mt-10 border-t border-white/10" data-how-steps>
+              <li>
+                <button type="button" data-how-step="0" class="group w-full text-left grid grid-cols-[3rem_1fr] gap-4 py-6 border-b border-white/10 transition-colors" aria-current="step">
+                  <span class="font-display font-bold text-lg text-navy-400 group-aria-[current=step]:text-sunny transition-colors">01</span>
+                  <span><span class="block font-display font-bold text-xl text-white/60 group-aria-[current=step]:text-white transition-colors">Choose your program</span><span class="block text-navy-300 mt-1.5 leading-relaxed">Teen, adult, road test or specialty. Not sure? Answer three quick questions and we’ll match you.</span></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" data-how-step="1" class="group w-full text-left grid grid-cols-[3rem_1fr] gap-4 py-6 border-b border-white/10 transition-colors">
+                  <span class="font-display font-bold text-lg text-navy-400 group-aria-[current=step]:text-sunny transition-colors">02</span>
+                  <span><span class="block font-display font-bold text-xl text-white/60 group-aria-[current=step]:text-white transition-colors">Pick your instructor</span><span class="block text-navy-300 mt-1.5 leading-relaxed">Compare ratings, languages and specialties, or let us pair you with the best fit nearby.</span></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" data-how-step="2" class="group w-full text-left grid grid-cols-[3rem_1fr] gap-4 py-6 border-b border-white/10 transition-colors">
+                  <span class="font-display font-bold text-lg text-navy-400 group-aria-[current=step]:text-sunny transition-colors">03</span>
+                  <span><span class="block font-display font-bold text-xl text-white/60 group-aria-[current=step]:text-white transition-colors">Grab a time that fits</span><span class="block text-navy-300 mt-1.5 leading-relaxed">Open slots 7 days a week. Reschedule for free up to 24 hours before.</span></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" data-how-step="3" class="group w-full text-left grid grid-cols-[3rem_1fr] gap-4 py-6 border-b border-white/10 transition-colors">
+                  <span class="font-display font-bold text-lg text-navy-400 group-aria-[current=step]:text-sunny transition-colors">04</span>
+                  <span><span class="block font-display font-bold text-xl text-white/60 group-aria-[current=step]:text-white transition-colors">We pick you up. You drive.</span><span class="block text-navy-300 mt-1.5 leading-relaxed">Your instructor arrives in a dual-control car. After each lesson you get notes, and parents get a report.</span></span>
+                </button>
+              </li>
+            </ol>
+            <a href="booking.html" class="btn btn-primary btn-lg mt-10">Start booking <i data-lucide="arrow-right"></i></a>
+          </div>
+
+          <!-- Phone mock -->
+          <div class="relative mx-auto w-full max-w-[330px]" data-reveal>
+            <div class="relative rounded-[2.6rem] bg-navy-950 p-2.5 ring-1 ring-white/15">
+              <div class="relative rounded-[2.1rem] bg-cloud text-navy overflow-hidden h-[600px]">
+                <div class="flex items-center justify-between px-6 pt-4 text-[0.7rem] font-bold"><span>9:41</span><span class="w-20 h-5 rounded-full bg-navy-950"></span><span class="flex gap-1"><i data-lucide="signal" class="w-3.5 h-3.5"></i><i data-lucide="battery-full" class="w-3.5 h-3.5"></i></span></div>
+                <div class="px-5 pt-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-navy-500" data-phone-count>Step 1 of 4</span>
+                    <span class="text-xs font-bold">DRIVEWAVE</span>
+                  </div>
+                  <div class="mt-2 h-1 rounded-full bg-navy-100 overflow-hidden"><div data-phone-progress class="h-full w-1/4 rounded-full bg-tangerine transition-all duration-500"></div></div>
+                </div>
+
+                <div class="relative mt-4 h-[520px]">
+                  <!-- Screen 1 -->
+                  <div data-phone-screen="0" class="absolute inset-0 px-5">
+                    <p class="font-display font-bold text-2xl leading-tight">What are you<br>learning?</p>
+                    <div class="mt-4 space-y-2.5">
+                      <div class="flex items-center gap-3 rounded-xl bg-white p-3 ring-2 ring-navy"><span class="grid place-items-center w-10 h-10 rounded-lg bg-navy-50"><i data-lucide="graduation-cap" class="w-5 h-5"></i></span><div class="flex-1"><p class="text-sm font-bold">Teen Driver Ed</p><p class="text-xs text-navy-500">from $649</p></div><span class="grid place-items-center w-5 h-5 rounded-full bg-navy text-white"><i data-lucide="check" class="w-3 h-3"></i></span></div>
+                      <div class="flex items-center gap-3 rounded-xl bg-white p-3"><span class="grid place-items-center w-10 h-10 rounded-lg bg-navy-50"><i data-lucide="clipboard-check" class="w-5 h-5"></i></span><div class="flex-1"><p class="text-sm font-bold">Road Test Prep</p><p class="text-xs text-navy-500">from $549</p></div><span class="w-5 h-5 rounded-full ring-2 ring-navy-100"></span></div>
+                      <div class="flex items-center gap-3 rounded-xl bg-white p-3"><span class="grid place-items-center w-10 h-10 rounded-lg bg-navy-50"><i data-lucide="user-check" class="w-5 h-5"></i></span><div class="flex-1"><p class="text-sm font-bold">Adult Lessons</p><p class="text-xs text-navy-500">from $429</p></div><span class="w-5 h-5 rounded-full ring-2 ring-navy-100"></span></div>
+                      <div class="flex items-center gap-3 rounded-xl bg-white p-3"><span class="grid place-items-center w-10 h-10 rounded-lg bg-navy-50"><i data-lucide="globe" class="w-5 h-5"></i></span><div class="flex-1"><p class="text-sm font-bold">International</p><p class="text-xs text-navy-500">from $369</p></div><span class="w-5 h-5 rounded-full ring-2 ring-navy-100"></span></div>
+                    </div>
+                    <div class="absolute bottom-6 inset-x-5 rounded-lg bg-navy text-white text-center text-sm font-bold py-3.5">Continue</div>
+                  </div>
+                  <!-- Screen 2 -->
+                  <div data-phone-screen="1" class="absolute inset-0 px-5 opacity-0 invisible">
+                    <p class="font-display font-bold text-2xl leading-tight">Pick your<br>instructor</p>
+                    <div class="mt-4 space-y-2.5">
+                      <div class="flex items-center gap-3 rounded-xl bg-white p-3 ring-2 ring-navy"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&crop=faces&w=96&h=96&q=80" alt="" class="w-11 h-11 rounded-lg object-cover"><div class="flex-1"><p class="text-sm font-bold">Marcus Reed</p><p class="text-xs text-navy-500">4.98 · Teen specialist</p></div><span class="grid place-items-center w-5 h-5 rounded-full bg-navy text-white"><i data-lucide="check" class="w-3 h-3"></i></span></div>
+                      <div class="flex items-center gap-3 rounded-xl bg-white p-3"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&crop=faces&w=96&h=96&q=80" alt="" class="w-11 h-11 rounded-lg object-cover"><div class="flex-1"><p class="text-sm font-bold">Sofia Marino</p><p class="text-xs text-navy-500">4.97 · English, Italian</p></div><span class="w-5 h-5 rounded-full ring-2 ring-navy-100"></span></div>
+                      <div class="flex items-center gap-3 rounded-xl bg-white p-3"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&crop=faces&w=96&h=96&q=80" alt="" class="w-11 h-11 rounded-lg object-cover"><div class="flex-1"><p class="text-sm font-bold">Elena Alvarez</p><p class="text-xs text-navy-500">4.97 · English, Spanish</p></div><span class="w-5 h-5 rounded-full ring-2 ring-navy-100"></span></div>
+                      <div class="flex items-center gap-3 rounded-xl bg-white p-3"><span class="grid place-items-center w-11 h-11 rounded-lg bg-navy-50"><i data-lucide="users" class="w-5 h-5"></i></span><div class="flex-1"><p class="text-sm font-bold">Best available match</p><p class="text-xs text-navy-500">Earliest open slot</p></div></div>
+                    </div>
+                    <div class="absolute bottom-6 inset-x-5 rounded-lg bg-navy text-white text-center text-sm font-bold py-3.5">Continue</div>
+                  </div>
+                  <!-- Screen 3 -->
+                  <div data-phone-screen="2" class="absolute inset-0 px-5 opacity-0 invisible">
+                    <p class="font-display font-bold text-2xl leading-tight">Choose a time</p>
+                    <p class="text-xs text-navy-500 mt-1">November 2026</p>
+                    <div class="grid grid-cols-5 gap-1.5 mt-3 text-center">
+                      <div class="rounded-lg bg-white py-2"><p class="text-[0.65rem] text-navy-500">MON</p><p class="font-bold">9</p></div>
+                      <div class="rounded-lg bg-navy text-white py-2"><p class="text-[0.65rem] opacity-80">TUE</p><p class="font-bold">10</p></div>
+                      <div class="rounded-lg bg-white py-2"><p class="text-[0.65rem] text-navy-500">WED</p><p class="font-bold">11</p></div>
+                      <div class="rounded-lg bg-white py-2"><p class="text-[0.65rem] text-navy-500">THU</p><p class="font-bold">12</p></div>
+                      <div class="rounded-lg bg-white py-2 opacity-40"><p class="text-[0.65rem] text-navy-500">FRI</p><p class="font-bold line-through">13</p></div>
+                    </div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-navy-500 mt-5">Afternoon</p>
+                    <div class="grid grid-cols-3 gap-1.5 mt-2 text-center text-sm font-bold">
+                      <span class="rounded-lg bg-white py-2.5">1:00</span><span class="rounded-lg bg-white py-2.5 text-navy-300 line-through">2:30</span><span class="rounded-lg bg-tangerine text-white py-2.5">4:30</span>
+                    </div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-navy-500 mt-4">Evening</p>
+                    <div class="grid grid-cols-3 gap-1.5 mt-2 text-center text-sm font-bold">
+                      <span class="rounded-lg bg-white py-2.5">6:00</span><span class="rounded-lg bg-white py-2.5">7:30</span><span class="rounded-lg bg-white py-2.5 text-navy-300 line-through">8:30</span>
+                    </div>
+                    <div class="absolute bottom-6 inset-x-5 rounded-lg bg-navy text-white text-center text-sm font-bold py-3.5">Review booking</div>
+                  </div>
+                  <!-- Screen 4 -->
+                  <div data-phone-screen="3" class="absolute inset-0 px-5 opacity-0 invisible text-center">
+                    <div class="mx-auto mt-6 grid place-items-center w-16 h-16 rounded-full bg-mint-100"><i data-lucide="check" class="w-8 h-8 text-mint-700"></i></div>
+                    <p class="font-display font-bold text-2xl leading-tight mt-5">You’re booked,<br>Maddie.</p>
+                    <div class="mt-5 rounded-xl bg-white p-4 text-left text-sm space-y-2.5">
+                      <p class="flex justify-between"><span class="text-navy-500">Program</span><b>Teen Driver Ed</b></p>
+                      <p class="flex justify-between"><span class="text-navy-500">Instructor</span><b>Marcus Reed</b></p>
+                      <p class="flex justify-between"><span class="text-navy-500">When</span><b>Tue, Nov 10 · 4:30 PM</b></p>
+                      <p class="flex justify-between"><span class="text-navy-500">Pickup</span><b>Lincoln High School</b></p>
+                    </div>
+                    <p class="text-xs text-navy-500 mt-4">A parent report will go to mom@example.com</p>
+                    <div class="absolute bottom-6 inset-x-5 rounded-lg bg-navy text-white text-center text-sm font-bold py-3.5">Add to calendar</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PLAN BUILDER: interactive pricing preview
+         ===================================================================== -->
+        <section id="pricing-preview" class="bg-lavender-100 py-16 sm:py-20 lg:py-24 scroll-mt-20" aria-labelledby="plan-title" data-pricing>
+      <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="kicker text-navy" data-num="04" data-reveal>Pricing</p>
+        <div class="mt-5 grid lg:grid-cols-[1fr_auto] gap-8 items-end">
+          <div>
+            <h2 id="plan-title" class="font-display font-bold text-display max-w-2xl" data-words>Simple packages. The price you see is the price you pay.</h2>
+            <p class="text-lg text-navy-500 mt-5 max-w-xl leading-relaxed" data-reveal>Pickup, the car and fuel are always included. Pick who’s learning to see the packages that fit.</p>
+          </div>
+          <div class="relative inline-flex self-end rounded-xl bg-white p-1.5 border border-navy-100" role="tablist" aria-label="Who is learning" data-reveal>
+            <span data-price-indicator class="absolute left-0 top-1.5 bottom-1.5 rounded-lg bg-navy" aria-hidden="true"></span>
+            <button type="button" role="tab" data-price-tab="teens" class="relative z-10 px-5 sm:px-6 py-3 rounded-lg font-semibold transition-colors">Teens</button>
+            <button type="button" role="tab" data-price-tab="adults" class="relative z-10 px-5 sm:px-6 py-3 rounded-lg font-semibold transition-colors">Adults</button>
+            <button type="button" role="tab" data-price-tab="roadtest" class="relative z-10 px-5 sm:px-6 py-3 rounded-lg font-semibold transition-colors">Road test</button>
+          </div>
+        </div>
+
+        <div data-price-cards class="mt-10 lg:mt-12 grid md:grid-cols-3 gap-5 lg:gap-6 items-stretch" aria-live="polite"></div>
+
+        <div class="mt-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 pt-8 border-t border-navy-200" data-reveal>
+          <ul class="flex flex-wrap gap-x-7 gap-y-2.5 text-navy-600">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-tangerine"></i>Pay nothing today</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-tangerine"></i>Free rescheduling up to 24h before</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-tangerine"></i>No hidden fees</li>
+          </ul>
+          <button type="button" data-builder-toggle aria-expanded="false" aria-controls="custom-plan" class="btn btn-ghost bg-white self-start">
+            <i data-lucide="plus" class="transition-transform duration-300" data-builder-icon></i>Build a custom plan instead
+          </button>
+        </div>
+
+        <!-- custom plan builder (collapsed by default) -->
+        <div id="custom-plan" data-builder-panel hidden class="overflow-hidden">
+          <div class="grid lg:grid-cols-[1.3fr_1fr] gap-6 items-start pt-10" data-plan-builder>
+            <div class="rounded-2xl bg-white border border-navy-100 p-6 sm:p-9 space-y-10">
+              <fieldset>
+                <legend class="flex items-center gap-3 font-display font-bold text-xl"><span class="text-tangerine-600">01</span>Who’s learning?</legend>
+                <div class="grid grid-cols-3 gap-2 sm:gap-3 mt-4" data-plan-who></div>
+                <p class="mt-3 text-[0.95rem] text-navy-500 flex items-start gap-2" data-plan-who-note></p>
+              </fieldset>
+              <fieldset>
+                <legend class="flex items-center gap-3 font-display font-bold text-xl"><span class="text-tangerine-600">02</span>Lesson length</legend>
+                <div class="grid grid-cols-3 gap-2 sm:gap-3 mt-4" data-plan-length></div>
+              </fieldset>
+              <fieldset>
+                <div class="flex items-center justify-between gap-4">
+                  <legend class="flex items-center gap-3 font-display font-bold text-xl"><span class="text-tangerine-600">03</span>How many lessons?</legend>
+                  <div class="flex items-center gap-1 rounded-lg bg-cloud p-1">
+                    <button type="button" data-plan-step="-1" class="grid place-items-center w-9 h-9 rounded-md bg-white hover:bg-navy hover:text-white transition-colors" aria-label="One fewer lesson"><i data-lucide="minus" class="w-4 h-4"></i></button>
+                    <output data-plan-count class="w-10 text-center font-display font-bold text-xl" aria-live="polite">6</output>
+                    <button type="button" data-plan-step="1" class="grid place-items-center w-9 h-9 rounded-md bg-white hover:bg-navy hover:text-white transition-colors" aria-label="One more lesson"><i data-lucide="plus" class="w-4 h-4"></i></button>
+                  </div>
+                </div>
+                <label for="plan-range" class="sr-only">Number of lessons</label>
+                <input id="plan-range" type="range" min="1" max="12" value="6" class="dw-range mt-6" data-plan-range>
+                <div class="relative mt-3 h-5 text-xs font-semibold text-navy-500" aria-hidden="true">
+                  <span class="absolute left-0">1</span>
+                  <span class="absolute left-[18.2%] -translate-x-1/2">3+ save 8%</span>
+                  <span class="absolute left-[45.5%] -translate-x-1/2">6+ save 12%</span>
+                  <span class="absolute left-[81.8%] -translate-x-1/2 hidden sm:block">10+ save 18%</span>
+                  <span class="absolute right-0">12</span>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="flex items-center gap-3 font-display font-bold text-xl"><span class="text-tangerine-600">04</span>Add-ons</legend>
+                <div class="grid sm:grid-cols-3 gap-2 sm:gap-3 mt-4" data-plan-addons></div>
+              </fieldset>
+              <a href="#plan-summary" class="lg:hidden flex items-center justify-between gap-3 rounded-lg bg-cloud px-4 py-3 text-sm" aria-live="polite">
+                <span class="flex items-baseline gap-2 flex-wrap" data-plan-mini></span>
+                <span class="inline-flex items-center gap-1 font-bold shrink-0">Summary <i data-lucide="arrow-down" class="w-4 h-4"></i></span>
+              </a>
+            </div>
+
+            <aside id="plan-summary" class="lg:sticky lg:top-28 scroll-mt-24" aria-label="Your plan summary">
+              <div class="rounded-2xl bg-navy text-white p-7 sm:p-9">
+                <div class="flex items-center justify-between gap-3">
+                  <p class="kicker text-sunny">Your custom plan</p>
+                  <span data-plan-match class="rounded-md bg-white/10 px-2.5 py-1 text-xs font-semibold"></span>
+                </div>
+                <p class="font-display font-bold text-2xl mt-4" data-plan-title>6 × 90-min lessons</p>
+                <dl class="mt-6 space-y-3 text-[0.98rem]" data-plan-lines></dl>
+                <div class="my-6 border-t border-white/15"></div>
+                <div class="flex items-end justify-between gap-4">
+                  <div>
+                    <p class="text-sm text-navy-300">Estimated total</p>
+                    <p class="font-display font-extrabold text-5xl sm:text-[3.5rem] tracking-tight mt-1">$<span data-plan-total>0</span></p>
+                  </div>
+                  <p class="text-right text-sm text-navy-300 pb-2"><span class="block text-white font-bold text-lg" data-plan-per>$0</span>per lesson</p>
+                </div>
+                <a href="booking.html" data-plan-cta class="btn btn-primary btn-lg w-full mt-8">Reserve this plan <i data-lucide="arrow-right"></i></a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TESTIMONIALS
+         ===================================================================== -->
+        <section id="reviews" class="bg-white py-16 sm:py-20 lg:py-24 overflow-hidden scroll-mt-20" aria-labelledby="reviews-title">
+      <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="kicker text-navy" data-num="05" data-reveal>Student stories</p>
+        <div class="mt-5 grid lg:grid-cols-[1fr_auto] gap-8 items-end">
+          <h2 id="reviews-title" class="font-display font-bold text-display max-w-2xl" data-words>Nervous on day one. Ready by test day.</h2>
+          <div class="flex items-center gap-3" data-reveal>
+            <p class="font-display font-extrabold text-5xl leading-none">4.9</p>
+            <div>
+              <div class="flex text-tangerine" aria-hidden="true"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+              <p class="text-sm text-navy-500 mt-1">3,214 verified reviews</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- review wall: two rows drifting in opposite directions, faster while the page scrolls -->
+      <div data-wall class="mt-10 sm:mt-12 space-y-5 mask-fade-x" aria-label="Student and parent reviews">
+        <div data-wall-row="1"><div data-wall-track class="flex gap-5 w-max will-change-transform"></div></div>
+        <div data-wall-row="-1"><div data-wall-track class="flex gap-5 w-max will-change-transform"></div></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         INSTRUCTORS
+         ===================================================================== -->
+    <section id="instructors" class="py-16 sm:py-20 lg:py-24 scroll-mt-20" aria-labelledby="instructors-title">
+      <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-[1fr_auto] gap-6 items-end">
+          <div>
+            <p class="kicker text-navy" data-num="06" data-reveal>Instructors</p>
+            <h2 id="instructors-title" class="font-display font-bold text-display mt-5 max-w-2xl" data-words>Meet the people in the passenger seat.</h2>
+            <p class="text-lg text-navy-500 mt-5 max-w-2xl leading-relaxed" data-reveal>Every instructor is state-certified, background-checked and trained in our calm-coaching method. Choose yours, or let us match you.</p>
+          </div>
+          <a href="instructors.html" class="btn btn-ghost" data-reveal>All 25+ instructors <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="max-w-site mx-auto lg:px-8">
+        <div data-instructor-row class="mt-10 flex lg:grid lg:grid-cols-4 gap-5 sm:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar px-4 sm:px-6 lg:px-0 pb-4"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         LOCATIONS: interactive service-area map
+         ===================================================================== -->
+    <section id="locations" class="bg-white py-16 sm:py-20 lg:py-24 scroll-mt-20" aria-labelledby="locations-title">
+      <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+        <div>
+          <p class="kicker text-navy" data-num="07" data-reveal>Locations</p>
+          <h2 id="locations-title" class="font-display font-bold text-display mt-5" data-words>Seven cities. One standard of care.</h2>
+        </div>
+
+        <div class="mt-10 grid lg:grid-cols-[300px_1fr] gap-6" data-locations>
+          <div class="flex lg:flex-col gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 lg:mx-0 lg:px-0 pb-1" role="tablist" aria-label="Choose a city" data-location-list></div>
+          <div class="grid xl:grid-cols-[1.35fr_1fr] gap-6">
+            <div class="relative rounded-2xl bg-navy overflow-hidden min-h-[300px] sm:min-h-[380px]" data-reveal>
+              <svg data-us-map viewBox="0 0 1000 620" class="relative w-full h-full" role="img" aria-label="Map of the continental United States with DRIVEWAVE cities"></svg>
+              <p class="absolute left-5 bottom-4 text-xs text-navy-300">Not to scale</p>
+            </div>
+            <div data-location-detail class="rounded-2xl bg-cloud p-6 sm:p-7" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         FAQ
+         ===================================================================== -->
+    <section id="faq" class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24 scroll-mt-20" aria-labelledby="faq-title">
+      <div class="grid lg:grid-cols-[0.85fr_1.3fr] gap-12 lg:gap-20">
+        <div class="lg:sticky lg:top-28 self-start">
+          <p class="kicker text-navy" data-num="08" data-reveal>FAQ</p>
+          <h2 id="faq-title" class="font-display font-bold text-display mt-5" data-words>Questions parents and learners ask us.</h2>
+          <div class="mt-10 flex items-start gap-4" data-reveal>
+            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&crop=faces&w=120&h=120&q=80" alt="Elena from our student success team" class="w-14 h-14 rounded-full object-cover">
+            <div>
+              <p class="font-semibold text-lg">Still deciding?</p>
+              <p class="text-navy-500 mt-1">Talk to our student success team, 7 days a week.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <a href="tel:+18005550199" class="btn btn-dark btn-sm"><i data-lucide="phone"></i>(800) 555-0199</a>
+                <a href="contact.html" class="btn btn-ghost btn-sm">Send a message</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div data-accordion class="border-t border-navy-200" data-stagger>
+          <div data-accordion-item class="border-b border-navy-200">
+            <h3><button type="button" data-accordion-trigger aria-expanded="true" class="w-full flex items-center justify-between gap-6 py-6 text-left font-display font-semibold text-lg sm:text-xl hover:text-tangerine-600 transition-colors">How old do I need to be to start lessons?<span class="grid place-items-center w-9 h-9 rounded-full border border-navy-200 shrink-0 transition-transform duration-300" data-accordion-icon><i data-lucide="plus" class="w-4 h-4"></i></span></button></h3>
+            <div data-accordion-panel class="overflow-hidden"><p class="pb-7 pr-12 text-navy-500 leading-relaxed">Teens can start our online classroom at 15 and behind-the-wheel lessons once they hold a valid learner’s permit (age rules vary by state). Adults can start any time. There’s no upper age limit; our oldest first-time graduate was 71.</p></div>
+          </div>
+          <div data-accordion-item class="border-b border-navy-200">
+            <h3><button type="button" data-accordion-trigger aria-expanded="false" class="w-full flex items-center justify-between gap-6 py-6 text-left font-display font-semibold text-lg sm:text-xl hover:text-tangerine-600 transition-colors">Do I need a learner’s permit before my first lesson?<span class="grid place-items-center w-9 h-9 rounded-full border border-navy-200 shrink-0 transition-transform duration-300" data-accordion-icon><i data-lucide="plus" class="w-4 h-4"></i></span></button></h3>
+            <div data-accordion-panel class="overflow-hidden" hidden><p class="pb-7 pr-12 text-navy-500 leading-relaxed">Yes. For any in-car lesson you’ll need a valid permit or license, which your instructor checks at pickup. Don’t have one yet? Our Teen Driver Education classroom helps you prepare for the permit knowledge test.</p></div>
+          </div>
+          <div data-accordion-item class="border-b border-navy-200">
+            <h3><button type="button" data-accordion-trigger aria-expanded="false" class="w-full flex items-center justify-between gap-6 py-6 text-left font-display font-semibold text-lg sm:text-xl hover:text-tangerine-600 transition-colors">Will you pick me up from home or school?<span class="grid place-items-center w-9 h-9 rounded-full border border-navy-200 shrink-0 transition-transform duration-300" data-accordion-icon><i data-lucide="plus" class="w-4 h-4"></i></span></button></h3>
+            <div data-accordion-panel class="overflow-hidden" hidden><p class="pb-7 pr-12 text-navy-500 leading-relaxed">Pickup and drop-off are free anywhere inside a city’s pickup zone: home, school, college campus or work. Outside the zone we can meet you at a nearby landmark or add a small travel fee, shown before you confirm.</p></div>
+          </div>
+          <div data-accordion-item class="border-b border-navy-200">
+            <h3><button type="button" data-accordion-trigger aria-expanded="false" class="w-full flex items-center justify-between gap-6 py-6 text-left font-display font-semibold text-lg sm:text-xl hover:text-tangerine-600 transition-colors">What car will I learn in?<span class="grid place-items-center w-9 h-9 rounded-full border border-navy-200 shrink-0 transition-transform duration-300" data-accordion-icon><i data-lucide="plus" class="w-4 h-4"></i></span></button></h3>
+            <div data-accordion-panel class="overflow-hidden" hidden><p class="pb-7 pr-12 text-navy-500 leading-relaxed">A late-model automatic hybrid sedan or compact SUV with an instructor-side brake, extra mirrors, 360° cameras and a “Student Driver” sign. Every car is inspected daily and cleaned between lessons.</p></div>
+          </div>
+          <div data-accordion-item class="border-b border-navy-200">
+            <h3><button type="button" data-accordion-trigger aria-expanded="false" class="w-full flex items-center justify-between gap-6 py-6 text-left font-display font-semibold text-lg sm:text-xl hover:text-tangerine-600 transition-colors">Can parents ride along or get updates?<span class="grid place-items-center w-9 h-9 rounded-full border border-navy-200 shrink-0 transition-transform duration-300" data-accordion-icon><i data-lucide="plus" class="w-4 h-4"></i></span></button></h3>
+            <div data-accordion-panel class="overflow-hidden" hidden><p class="pb-7 pr-12 text-navy-500 leading-relaxed">Both. Parents are welcome in the back seat for any lesson, and every teen package includes skill-by-skill progress reports emailed after each session, plus a practice plan for the weekend.</p></div>
+          </div>
+          <div data-accordion-item class="border-b border-navy-200">
+            <h3><button type="button" data-accordion-trigger aria-expanded="false" class="w-full flex items-center justify-between gap-6 py-6 text-left font-display font-semibold text-lg sm:text-xl hover:text-tangerine-600 transition-colors">What if I need to reschedule or cancel?<span class="grid place-items-center w-9 h-9 rounded-full border border-navy-200 shrink-0 transition-transform duration-300" data-accordion-icon><i data-lucide="plus" class="w-4 h-4"></i></span></button></h3>
+            <div data-accordion-panel class="overflow-hidden" hidden><p class="pb-7 pr-12 text-navy-500 leading-relaxed">Reschedule or cancel for free up to 24 hours before your lesson, right from your confirmation email or the student portal. Inside 24 hours, a $35 late-change fee applies (waived for emergencies and bad weather).</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CTA: offer card with live countdown and coupon ticket
+         ===================================================================== -->
+        <section class="px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20 lg:pb-24" aria-labelledby="cta-title">
+      <div class="max-w-site mx-auto rounded-2xl overflow-hidden grid lg:grid-cols-[1.15fr_1fr] bg-tangerine text-white" data-reveal="clip">
+        <!-- offer copy + live countdown -->
+        <div class="p-8 sm:p-12 lg:p-14 flex flex-col">
+          <p class="font-semibold text-white/90">Fall offer · ends Nov 30</p>
+          <h2 id="cta-title" class="font-display font-extrabold text-[clamp(2.4rem,4.8vw,4.4rem)] leading-[1.02] tracking-[-0.03em] mt-4" data-words>Your first lesson, 20% off.</h2>
+          <p class="text-lg text-white/90 mt-5 leading-relaxed max-w-lg">Book in two minutes, pay nothing today and meet your instructor this week.</p>
+
+          <div class="mt-9" data-countdown="2026-11-30T23:59:59">
+            <p class="text-sm font-semibold text-white/85" data-cd-label>Offer ends in</p>
+            <div class="mt-3 grid grid-cols-4 gap-2 sm:gap-3 max-w-md" role="timer" aria-live="off">
+              <div class="rounded-xl bg-navy-950/20 px-2 py-3 text-center"><p class="font-display font-extrabold text-3xl sm:text-4xl tabular-nums leading-none overflow-hidden"><span class="inline-block" data-cd="d">00</span></p><p class="text-xs mt-1.5 text-white/80">days</p></div>
+              <div class="rounded-xl bg-navy-950/20 px-2 py-3 text-center"><p class="font-display font-extrabold text-3xl sm:text-4xl tabular-nums leading-none overflow-hidden"><span class="inline-block" data-cd="h">00</span></p><p class="text-xs mt-1.5 text-white/80">hours</p></div>
+              <div class="rounded-xl bg-navy-950/20 px-2 py-3 text-center"><p class="font-display font-extrabold text-3xl sm:text-4xl tabular-nums leading-none overflow-hidden"><span class="inline-block" data-cd="m">00</span></p><p class="text-xs mt-1.5 text-white/80">min</p></div>
+              <div class="rounded-xl bg-navy-950/20 px-2 py-3 text-center"><p class="font-display font-extrabold text-3xl sm:text-4xl tabular-nums leading-none overflow-hidden"><span class="inline-block" data-cd="s">00</span></p><p class="text-xs mt-1.5 text-white/80">sec</p></div>
+            </div>
+          </div>
+
+          <div class="mt-10 lg:mt-auto lg:pt-10 flex flex-col sm:flex-row sm:items-center gap-4">
+            <a href="booking.html?promo=ROAD20" class="btn btn-dark btn-lg" data-magnetic>Book your first lesson <i data-lucide="arrow-right"></i></a>
+            <a href="#pricing-preview" class="font-semibold link-u self-start sm:self-auto">See all packages</a>
+          </div>
+        </div>
+
+        <!-- the road + coupon ticket -->
+        <div class="cta-road relative min-h-[420px] lg:min-h-0 grid place-items-center overflow-hidden p-8" aria-label="Promo code ROAD20, 20% off your first lesson">
+          <div data-ticket class="ticket relative w-full max-w-[340px] rotate-[-6deg]" data-tilt>
+            <div class="rounded-t-2xl bg-white text-navy px-7 pt-7 pb-6">
+              <div class="flex items-center justify-between text-sm">
+                <span class="font-display font-extrabold tracking-tight">DRIVEWAVE</span>
+                <span class="text-navy-500">First lesson</span>
+              </div>
+              <p class="font-display font-extrabold text-[4.25rem] leading-none tracking-[-0.04em] mt-5">20<span class="text-tangerine">%</span> off</p>
+              <p class="text-navy-500 mt-2">Any program, any city. Valid until Nov 30.</p>
+            </div>
+            <div class="ticket-tear" aria-hidden="true"></div>
+            <div class="rounded-b-2xl bg-white text-navy px-7 pt-5 pb-6">
+              <div class="flex items-end justify-between gap-4">
+                <div>
+                  <p class="text-xs text-navy-500">Code</p>
+                  <p class="font-display font-extrabold text-2xl tracking-[0.18em] mt-0.5">ROAD20</p>
+                </div>
+                <svg class="h-10 w-28 text-navy" viewBox="0 0 112 40" aria-hidden="true"><g fill="currentColor"><rect x="0" width="3" height="40"/><rect x="5" width="1.5" height="40"/><rect x="9" width="4" height="40"/><rect x="15" width="1.5" height="40"/><rect x="19" width="2" height="40"/><rect x="24" width="4" height="40"/><rect x="30" width="1.5" height="40"/><rect x="34" width="3" height="40"/><rect x="39" width="1.5" height="40"/><rect x="43" width="2" height="40"/><rect x="47" width="4" height="40"/><rect x="54" width="1.5" height="40"/><rect x="58" width="3" height="40"/><rect x="63" width="1.5" height="40"/><rect x="67" width="4" height="40"/><rect x="73" width="2" height="40"/><rect x="77" width="1.5" height="40"/><rect x="81" width="3" height="40"/><rect x="86" width="1.5" height="40"/><rect x="90" width="4" height="40"/><rect x="96" width="2" height="40"/><rect x="100" width="1.5" height="40"/><rect x="104" width="3" height="40"/><rect x="109" width="2" height="40"/></g></svg>
+              </div>
+              <button type="button" data-copy="ROAD20" class="btn btn-primary w-full mt-5"><i data-lucide="copy"></i>Copy code</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-component="footer"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.454.0/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/booking.js"></script>
+  <script src="assets/js/animations.js"></script>
+</body>
+</html>
