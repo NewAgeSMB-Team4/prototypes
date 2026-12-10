@@ -1395,8 +1395,9 @@
         .st-frame::after { content: ""; position: absolute; inset: auto 0 0; height: 7rem; z-index: -1; background: linear-gradient(rgba(6, 21, 54, 0), rgba(6, 21, 54, .7) 55%, var(--navy)) }
         .st-wrap { width: 100%; padding-top: 128px; padding-bottom: clamp(80px, 9vw, 112px) }
         .st-copy { max-width: 38rem; padding-right: 32px }
-        .st-count { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 6px 16px 6px 8px; border-radius: 999px; background: rgba(255, 255, 255, .16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); font-size: .75rem; font-weight: 700; letter-spacing: .2em; font-variant-numeric: tabular-nums }
-        .st-count svg { width: 24px; height: 24px; transform: rotate(-90deg) }
+        .st-count { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 8px 16px 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, .16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); font-size: .75rem; font-weight: 700; letter-spacing: .2em; font-variant-numeric: tabular-nums }
+        .st-count .st-bars { position: relative; width: 70px; height: 7px; background: radial-gradient(circle, rgba(255, 255, 255, .3) 2.5px, transparent 3px) 0 0 / 7px 7px repeat-x }
+        .st-count .st-bars::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--n) * 1%); background: radial-gradient(circle, #F5C451 2.5px, transparent 3px) 0 0 / 7px 7px repeat-x; filter: drop-shadow(0 0 3px rgba(245, 196, 81, .8)) }
         .st-copy h3 { margin: 28px 0 0; font-size: clamp(2.5rem, 5.4vw, 4.6rem); line-height: 1.02; letter-spacing: -.045em }
         .st-copy h3 a { color: #fff; text-decoration: none }
         .st-line { display: block; width: 96px; height: 1px; margin: 30px 0; background: rgba(245, 196, 81, .7) }
@@ -1838,6 +1839,8 @@
         /* links and buttons get the familiar hand instead of the dot */
         .has-cur :is(a, button, label, summary, [role="button"], .wp-block-button, .nav-cta > *), .has-cur :is(a, button, label, summary, [role="button"], .wp-block-button, .nav-cta > *) * { cursor: pointer !important }
         .has-cur [data-cursor], .has-cur [data-cursor] * { cursor: none !important }
+        /* fullscreen puts the element in the top layer, above .cur, so hand back the native cursor */
+        .has-cur :fullscreen, .has-cur :fullscreen * { cursor: auto !important }
 
         /* ---------- Motion: hidden only while GSAP is about to run (html.anim) ---------- */
         .anim [data-anim]:not([data-anim="words"]), .anim [data-anim-group] > *, .anim [data-hero="item"], .anim [data-hero="title"] { visibility: hidden }
@@ -2363,7 +2366,7 @@
                     <article class="st-frame" id="svc-1" aria-labelledby="svc-1-t">
                         <img class="st-img" src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1600&q=72" srcset="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=2200&q=72 2200w" sizes="100vw" width="2000" height="1333" alt="" loading="lazy" decoding="async">
                         <div class="wrap st-wrap"><div class="st-copy">
-                            <p class="st-count"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2.5"/><circle cx="12" cy="12" r="9" fill="none" stroke="#F5C451" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="10 100"/></svg>01 / 10</p>
+                            <p class="st-count"><i class="st-bars" style="--n:10" aria-hidden="true"></i>01 / 10</p>
                             <h3 id="svc-1-t"><a href="https://www.newagesmb.com/web-design-development/">Website Design &amp; Development</a></h3>
                             <span class="st-line" aria-hidden="true"></span>
                             <p class="st-desc">Fast, mobile-friendly websites that turn visitors into calls, bookings and sales.</p>
@@ -2373,7 +2376,7 @@
                     <article class="st-frame" id="svc-2" aria-labelledby="svc-2-t">
                         <img class="st-img" src="https://images.unsplash.com/photo-1533292362155-d79af6b08b77?auto=format&fit=crop&w=1600&q=72" srcset="https://images.unsplash.com/photo-1533292362155-d79af6b08b77?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1533292362155-d79af6b08b77?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1533292362155-d79af6b08b77?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1533292362155-d79af6b08b77?auto=format&fit=crop&w=2200&q=72 2200w" sizes="100vw" width="2000" height="1333" alt="" loading="lazy" decoding="async">
                         <div class="wrap st-wrap"><div class="st-copy">
-                            <p class="st-count"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2.5"/><circle cx="12" cy="12" r="9" fill="none" stroke="#F5C451" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="20 100"/></svg>02 / 10</p>
+                            <p class="st-count"><i class="st-bars" style="--n:20" aria-hidden="true"></i>02 / 10</p>
                             <h3 id="svc-2-t"><a href="https://www.newagesmb.com/local-seo/">Local SEO, Google Business Profile &amp; Google Maps</a></h3>
                             <span class="st-line" aria-hidden="true"></span>
                             <p class="st-desc">Show up in the map results when nearby customers search for what you offer.</p>
@@ -2383,7 +2386,7 @@
                     <article class="st-frame" id="svc-3" aria-labelledby="svc-3-t">
                         <img class="st-img" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1600&q=72" srcset="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=2200&q=72 2200w" sizes="100vw" width="2000" height="1333" alt="" loading="lazy" decoding="async">
                         <div class="wrap st-wrap"><div class="st-copy">
-                            <p class="st-count"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2.5"/><circle cx="12" cy="12" r="9" fill="none" stroke="#F5C451" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="30 100"/></svg>03 / 10</p>
+                            <p class="st-count"><i class="st-bars" style="--n:30" aria-hidden="true"></i>03 / 10</p>
                             <h3 id="svc-3-t"><a href="https://www.newagesmb.com/aeo-services/">AEO (Answer Engine Optimization)</a></h3>
                             <span class="st-line" aria-hidden="true"></span>
                             <p class="st-desc">Get your business named in Google&#039;s AI answers, ChatGPT, Gemini and Perplexity.</p>
@@ -2393,7 +2396,7 @@
                     <article class="st-frame" id="svc-4" aria-labelledby="svc-4-t">
                         <img class="st-img" src="https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?auto=format&fit=crop&w=1600&q=72" srcset="https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?auto=format&fit=crop&w=2200&q=72 2200w" sizes="100vw" width="2000" height="1333" alt="" loading="lazy" decoding="async">
                         <div class="wrap st-wrap"><div class="st-copy">
-                            <p class="st-count"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2.5"/><circle cx="12" cy="12" r="9" fill="none" stroke="#F5C451" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="40 100"/></svg>04 / 10</p>
+                            <p class="st-count"><i class="st-bars" style="--n:40" aria-hidden="true"></i>04 / 10</p>
                             <h3 id="svc-4-t"><a href="https://www.newagesmb.com/meta-ads/">Meta Ads for Facebook &amp; Instagram</a></h3>
                             <span class="st-line" aria-hidden="true"></span>
                             <p class="st-desc">Ads aimed at people in your service area, with every lead and call tracked.</p>
@@ -2403,7 +2406,7 @@
                     <article class="st-frame" id="svc-5" aria-labelledby="svc-5-t">
                         <img class="st-img" src="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&fit=crop&w=1600&q=72" srcset="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&fit=crop&w=2200&q=72 2200w" sizes="100vw" width="2000" height="1333" alt="" loading="lazy" decoding="async">
                         <div class="wrap st-wrap"><div class="st-copy">
-                            <p class="st-count"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2.5"/><circle cx="12" cy="12" r="9" fill="none" stroke="#F5C451" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="50 100"/></svg>05 / 10</p>
+                            <p class="st-count"><i class="st-bars" style="--n:50" aria-hidden="true"></i>05 / 10</p>
                             <h3 id="svc-5-t"><a href="https://www.newagesmb.com/poster-design/">Poster &amp; Graphic Design</a></h3>
                             <span class="st-line" aria-hidden="true"></span>
                             <p class="st-desc">Posters, flyers, social graphics and promo designs that match your brand.</p>
@@ -2413,7 +2416,7 @@
                     <article class="st-frame" id="svc-6" aria-labelledby="svc-6-t">
                         <img class="st-img" src="https://images.unsplash.com/photo-1601506521793-dc748fc80b67?auto=format&fit=crop&w=1600&q=72" srcset="https://images.unsplash.com/photo-1601506521793-dc748fc80b67?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1601506521793-dc748fc80b67?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1601506521793-dc748fc80b67?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1601506521793-dc748fc80b67?auto=format&fit=crop&w=2200&q=72 2200w" sizes="100vw" width="2000" height="1333" alt="" loading="lazy" decoding="async">
                         <div class="wrap st-wrap"><div class="st-copy">
-                            <p class="st-count"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2.5"/><circle cx="12" cy="12" r="9" fill="none" stroke="#F5C451" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="60 100"/></svg>06 / 10</p>
+                            <p class="st-count"><i class="st-bars" style="--n:60" aria-hidden="true"></i>06 / 10</p>
                             <h3 id="svc-6-t"><a href="https://www.newagesmb.com/video-creation-editing/">Video Creation &amp; Editing</a></h3>
                             <span class="st-line" aria-hidden="true"></span>
                             <p class="st-desc">Short videos and reels for social media, ads and your website.</p>
@@ -2423,7 +2426,7 @@
                     <article class="st-frame" id="svc-7" aria-labelledby="svc-7-t">
                         <img class="st-img" src="https://images.unsplash.com/photo-1758599879065-46fd59235166?auto=format&fit=crop&w=1600&q=72" srcset="https://images.unsplash.com/photo-1758599879065-46fd59235166?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1758599879065-46fd59235166?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1758599879065-46fd59235166?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1758599879065-46fd59235166?auto=format&fit=crop&w=2200&q=72 2200w" sizes="100vw" width="2000" height="1333" alt="" loading="lazy" decoding="async">
                         <div class="wrap st-wrap"><div class="st-copy">
-                            <p class="st-count"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2.5"/><circle cx="12" cy="12" r="9" fill="none" stroke="#F5C451" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="70 100"/></svg>07 / 10</p>
+                            <p class="st-count"><i class="st-bars" style="--n:70" aria-hidden="true"></i>07 / 10</p>
                             <h3 id="svc-7-t"><a href="https://www.newagesmb.com/content-creation/">Content Creation</a></h3>
                             <span class="st-line" aria-hidden="true"></span>
                             <p class="st-desc">Ready-to-post content for your social pages and Google profile, every month.</p>
@@ -2433,7 +2436,7 @@
                     <article class="st-frame" id="svc-8" aria-labelledby="svc-8-t">
                         <img class="st-img" src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1600&q=72" srcset="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=2200&q=72 2200w" sizes="100vw" width="2000" height="1333" alt="" loading="lazy" decoding="async">
                         <div class="wrap st-wrap"><div class="st-copy">
-                            <p class="st-count"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2.5"/><circle cx="12" cy="12" r="9" fill="none" stroke="#F5C451" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="80 100"/></svg>08 / 10</p>
+                            <p class="st-count"><i class="st-bars" style="--n:80" aria-hidden="true"></i>08 / 10</p>
                             <h3 id="svc-8-t"><a href="https://www.newagesmb.com/copywriting-editing/">Copywriting &amp; Editing</a></h3>
                             <span class="st-line" aria-hidden="true"></span>
                             <p class="st-desc">Ads, emails, brochures and landing pages, written from scratch or polished.</p>
@@ -2443,7 +2446,7 @@
                     <article class="st-frame" id="svc-9" aria-labelledby="svc-9-t">
                         <img class="st-img" src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1600&q=72" srcset="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=2200&q=72 2200w" sizes="100vw" width="2000" height="1333" alt="" loading="lazy" decoding="async">
                         <div class="wrap st-wrap"><div class="st-copy">
-                            <p class="st-count"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2.5"/><circle cx="12" cy="12" r="9" fill="none" stroke="#F5C451" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="90 100"/></svg>09 / 10</p>
+                            <p class="st-count"><i class="st-bars" style="--n:90" aria-hidden="true"></i>09 / 10</p>
                             <h3 id="svc-9-t"><a href="https://www.newagesmb.com/blog-writing/">Blog Writing</a></h3>
                             <span class="st-line" aria-hidden="true"></span>
                             <p class="st-desc">Helpful, search-friendly articles that answer your customers&#039; questions.</p>
@@ -2453,7 +2456,7 @@
                     <article class="st-frame" id="svc-10" aria-labelledby="svc-10-t">
                         <img class="st-img" src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=1600&q=72" srcset="https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=1600&q=72 1600w, https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=2200&q=72 2200w" sizes="100vw" width="2000" height="1333" alt="" loading="lazy" decoding="async">
                         <div class="wrap st-wrap"><div class="st-copy">
-                            <p class="st-count"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2.5"/><circle cx="12" cy="12" r="9" fill="none" stroke="#F5C451" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100"/></svg>10 / 10</p>
+                            <p class="st-count"><i class="st-bars" style="--n:100" aria-hidden="true"></i>10 / 10</p>
                             <h3 id="svc-10-t"><a href="https://www.newagesmb.com/website-content-writing/">Website Content Writing</a></h3>
                             <span class="st-line" aria-hidden="true"></span>
                             <p class="st-desc">Clear, SEO-ready copy for every page of your website.</p>
@@ -2910,10 +2913,7 @@
                     </ol>
                     <div class="info">
                         <p><span class="tile tile--blue" aria-hidden="true"><svg class="i"><use href="#i-phone" /></svg></span><a href="tel:+16099199816">+1 (609) 919-9816</a></p>
-                        <p><span class="tile tile--blue" aria-hidden="true"><svg class="i"><use href="#i-mail" /></svg></span><a
-                                href="/cdn-cgi/l/email-protection#86e5e9e8f2e7e5f2f5e7eae3f5c6e8e3f1e7e1e3f5fff5eff2a8e5e9eb"><span
-                                    class="__cf_email__"
-                                    data-cfemail="86e5e9e8f2e7e5f2f5e7eae3f5c6e8e3f1e7e1e3f5fff5eff2a8e5e9eb">[email&#160;protected]</span></a>
+                        <p><span class="tile tile--blue" aria-hidden="true"><svg class="i"><use href="#i-mail" /></svg></span><a href="mailto:contactsales@newagesysit.com">contactsales@newagesysit.com</a>
                         </p>
                         <p><span class="tile tile--blue" aria-hidden="true"><svg class="i"><use href="#i-pin" /></svg></span><span>125 Village Blvd, Suite 304<br>
                             Princeton, NJ 08540</span></p>
@@ -3007,10 +3007,7 @@
                                 <use href="#i-chat" />
                             </svg>+1 (908) 294-0840</a>
                     </p>
-                    <p>Email: <a class="foot-email"
-                            href="/cdn-cgi/l/email-protection#4b2824253f2a283f382a272e380b252e3c2a2c2e383238223f65282426"><span
-                                class="__cf_email__"
-                                data-cfemail="0c6f6362786d6f787f6d60697f4c62697b6d6b697f757f6578226f6361">[email&#160;protected]</span></a>
+                    <p>Email: <a class="foot-email" href="mailto:contactsales@newagesysit.com">contactsales@newagesysit.com</a>
                     </p>
                     <a class="foot-support" href="https://www.newagesmb.com/#contact"><svg class="i" aria-hidden="true">
                             <use href="#i-globe" />
@@ -3157,7 +3154,6 @@
             </div>
         </div>
     </dialog>
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
     <script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/newagesmb-child/*","/wp-content/themes/newagesmb/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
@@ -3588,7 +3584,7 @@
             if (!reduce) {
                 document.querySelectorAll('.ind-cap').forEach(function (cap, k) {
                     var imgs = cap.querySelectorAll('img'), n = 0;
-                    setInterval(function () { imgs[n].classList.remove('on'); n = (n + 1) % imgs.length; imgs[n].classList.add('on'); }, 2400 + k * 600);
+                    setInterval(function () { if (document.hidden) { return; } imgs[n].classList.remove('on'); n = (n + 1) % imgs.length; imgs[n].classList.add('on'); }, 2400 + k * 600);
                 });
             }
             if (!gsap || !ST || reduce) { return; }
