@@ -1082,17 +1082,52 @@
         .open .burger-lines span:nth-child(1) { top: 6px; transform: rotate(45deg) }
         .open .burger-lines span:nth-child(2) { opacity: 0 }
         .open .burger-lines span:nth-child(3) { top: 6px; transform: rotate(-45deg) }
+        /* smart header: hides while reading down, returns on any scroll up */
+        .topbar { transition: transform .55s var(--ease) }
+        .topbar.is-hidden { transform: translateY(calc(-100% - 24px)) }
+        .nav { position: relative }
+        /* reading progress along the bottom edge of the bar */
+        .nav-progress { position: absolute; left: 30px; right: 30px; bottom: -1px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--blue), var(--accent)); transform: scaleX(var(--sp, 0)); transform-origin: left; opacity: 0; transition: opacity .4s; pointer-events: none }
+        .topbar.is-scrolled .nav-progress { opacity: 1 }
+        .topbar.open .nav-progress { opacity: 0 }
+        /* rolling link text: the word rolls up and a fresh copy rolls in */
+        .menu a:has(.roll) { display: flex; align-items: center }
+        .roll { display: block; overflow: hidden; height: 1.25em; line-height: 1.25 }
+        .roll > span { display: block; text-shadow: 0 1.25em 0 currentColor; transition: transform .5s var(--ease) }
+        .menu a:hover .roll > span, .menu a:focus-visible .roll > span { transform: translateY(-1.25em) }
+        @keyframes navIn { from { opacity: 0; transform: translateY(-26px) scale(.96) } to { opacity: 1; transform: none } }
+        @keyframes navItem { from { opacity: 0; transform: translateY(-12px) } to { opacity: 1; transform: none } }
+        @media (prefers-reduced-motion: no-preference) {
+            .nav { animation: navIn 1s var(--ease) .1s backwards } /* backwards, not both: a lingering transform would trap the fixed mobile menu inside the bar */
+        }
+        @media (prefers-reduced-motion: no-preference) and (min-width: 1080px) {
+            .menu > li, .nav-cta > * { animation: navItem .8s var(--ease) backwards }
+            .menu > li:nth-child(1) { animation-delay: .35s } .menu > li:nth-child(2) { animation-delay: .4s } .menu > li:nth-child(3) { animation-delay: .45s } .menu > li:nth-child(4) { animation-delay: .5s } .menu > li:nth-child(5) { animation-delay: .55s } .menu > li:nth-child(6) { animation-delay: .6s } .menu > li:nth-child(7) { animation-delay: .65s }
+            .nav-cta > :nth-child(1) { animation-delay: .72s } .nav-cta > :nth-child(2) { animation-delay: .8s }
+        }
         @media (max-width:1279px) { .nav-phone { display: none } .menu a { padding: 11px 11px } }
         @media (max-width:1079px) {
             .burger { display: grid }
             .nav-cta { display: none }
             .nav-ind { display: none }
-            .site-nav { position: absolute; left: var(--gutter); right: var(--gutter); top: calc(100% + 8px); margin: 0; padding: 8px; border-radius: 28px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-lift); opacity: 0; visibility: hidden; transform: translateY(-10px) scale(.98); transform-origin: top center; transition: opacity .35s, transform .45s var(--ease), visibility 0s .45s; pointer-events: auto; max-height: calc(100svh - 110px); overflow-y: auto }
-            .open .site-nav { opacity: 1; visibility: visible; transform: none; transition: opacity .35s, transform .45s var(--ease) }
+            /* full-screen navy menu that opens in a circle from the burger */
+            .site-nav { position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; margin: 0; padding: 100px var(--gutter) 28px; background: radial-gradient(36rem 28rem at 100% 0%, rgba(30, 86, 216, .5), transparent 62%), #061536; visibility: hidden; clip-path: circle(0px at calc(100% - var(--gutter) - 16px) 44px); transition: clip-path .7s cubic-bezier(.7, 0, .2, 1), visibility 0s .7s; pointer-events: auto; overflow-y: auto }
+            .open .site-nav { visibility: visible; clip-path: circle(150vmax at calc(100% - var(--gutter) - 16px) 44px); transition: clip-path .8s cubic-bezier(.7, 0, .2, 1) }
+            .topbar.open .nav { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none }
+            .logo, .burger { position: relative; z-index: 2 }
+            .open .burger { background: rgba(255, 255, 255, .14); color: #fff }
             .menu { flex-direction: column }
-            .menu a { padding: 14px 18px; border-radius: 18px; font-size: 1.1rem; font-weight: 500; color: var(--ink) }
-            .menu a:hover, .menu a.is-active { background: var(--tint) }
-            .site-nav .m-only { display: flex !important; width: calc(100% - 8px); margin: 8px 4px 4px; height: 52px }
+            .menu li { border-bottom: 1px solid rgba(255, 255, 255, .1); opacity: 0; transform: translateY(26px); transition: opacity .3s, transform .5s var(--ease) }
+            .open .menu li { opacity: 1; transform: none; transition: opacity .5s, transform .8s var(--ease) }
+            .open .menu li:nth-child(1) { transition-delay: .25s } .open .menu li:nth-child(2) { transition-delay: .3s } .open .menu li:nth-child(3) { transition-delay: .35s } .open .menu li:nth-child(4) { transition-delay: .4s } .open .menu li:nth-child(5) { transition-delay: .45s } .open .menu li:nth-child(6) { transition-delay: .5s } .open .menu li:nth-child(7) { transition-delay: .55s }
+            .menu a { padding: 15px 2px; border-radius: 0; font-size: clamp(1.6rem, 6.4vw, 2.3rem); font-weight: 700; letter-spacing: -.035em; color: #fff }
+            .menu a:hover, .menu a.is-active { background: none; color: var(--accent) }
+            .site-nav .m-only { display: flex !important; flex: none; width: 100%; height: 54px; opacity: 0; transform: translateY(20px); transition: opacity .3s, transform .5s var(--ease) }
+            .open .site-nav .m-only { opacity: 1; transform: none; transition: opacity .5s .6s, transform .8s var(--ease) .6s }
+            .site-nav .btn.m-only { margin-top: auto }
+            .site-nav .menu { margin-bottom: 28px }
+            .m-phone { align-items: center; justify-content: center; gap: 10px; margin-top: 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24); color: #fff; font-weight: 600 }
+            .m-phone .i { font-size: 20px; color: var(--accent) }
         }
 
         /* ---------- Hero: the site's photo, fading into the white page below ---------- */
@@ -1624,11 +1659,49 @@
         /* ---------- Final CTA: inset card that opens to full-bleed ---------- */
         .final { overflow: hidden; isolation: isolate; display: flex; align-items: center; min-height: clamp(520px, 52vw, 760px); color: rgba(255, 255, 255, .85); background: #0A0F1E; padding: calc(var(--sec) * 1.2) 0 !important }
         .final > .wrap { width: 100% }
-        .final-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 65% center }
-        .final::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8, 12, 26, .92) 0%, rgba(8, 12, 26, .8) 40%, rgba(8, 12, 26, .25) 68%, rgba(8, 12, 26, 0) 100%), linear-gradient(to top, rgba(8, 12, 26, .55), rgba(8, 12, 26, 0) 40%) }
-        .final h2 { color: #fff; font-size: clamp(2.4rem, 5vw, 4.8rem); line-height: 1; max-width: 780px; margin: 0 0 24px }
-        .final p { max-width: 520px; font-size: clamp(1.08rem, 1.5vw, 1.3rem); margin-bottom: 40px }
-        .final .wp-block-buttons { justify-content: flex-start }
+        .final { position: relative; background: #061536 }
+        /* faint team photo behind the whole band, tinted into the navy */
+        .final-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 60% center }
+        .final::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(6, 21, 54, .78) 0%, rgba(6, 21, 54, .55) 50%, rgba(6, 21, 54, .32) 100%), linear-gradient(0deg, rgba(6, 21, 54, .55), transparent 45%) }
+        .fc-title { margin: 0; font-size: clamp(2.6rem, 8vw, 7.6rem); font-weight: 800; line-height: .98; letter-spacing: -.05em; color: #fff }
+        .fc-l { display: block }
+        .fc-title { text-shadow: 0 .04em .3em rgba(0, 0, 0, .4) }
+        .fc-grid { position: relative }
+        .fc-l2 { padding-left: 1.9em } .fc-l3 { padding-left: .9em }
+        .fc-title span:has(> .fc-ph) { position: relative; z-index: 2; overflow: visible !important }
+        /* frames are bigger than the text on purpose: they cross onto the neighbouring letters and dip into the next line */
+        .fc-ph { position: relative; display: inline-block; width: 1.62em; height: 1.36em; margin: -.3em -.2em -.3em -.14em; vertical-align: -.36em; border: .05em solid #fff; border-radius: .06em; background: #1B2A55; box-shadow: 0 .14em .34em rgba(0, 0, 0, .5); overflow: hidden; transform: rotate(-9deg) }
+        .fc-ph--b { margin: -.3em -.2em -.3em 0; vertical-align: .02em; transform: rotate(9deg) }
+        /* each new photo is dealt up over the last one (clip wipe from the bottom + slow settle) */
+        .fc-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: fcDeal 9s cubic-bezier(.22, 1, .36, 1) infinite }
+        .fc-ph--a img:nth-child(1) { animation-delay: -1.5s } .fc-ph--a img:nth-child(2) { animation-delay: 1.5s } .fc-ph--a img:nth-child(3) { animation-delay: 4.5s }
+        .fc-ph--b img:nth-child(1) { animation-delay: -3s } .fc-ph--b img:nth-child(2) { animation-delay: 0s } .fc-ph--b img:nth-child(3) { animation-delay: 3s }
+        @keyframes fcDeal {
+            0% { opacity: 1; z-index: 3; clip-path: inset(100% 0 0 0); transform: translateY(22%) scale(1.2) }
+            10% { clip-path: inset(0 0 0 0); transform: translateY(0) scale(1.08) }
+            33% { z-index: 3 }
+            33.1% { z-index: 1 }
+            45% { opacity: 1; clip-path: inset(0 0 0 0); transform: scale(1) }
+            45.1%, 100% { opacity: 0; z-index: 1; clip-path: inset(100% 0 0 0); transform: scale(1) }
+        }
+        /* bottom row: the lead behind a thin rule on the left, buttons on the right */
+        .fc-aside { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; margin-top: clamp(44px, 5vw, 76px); padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, .14) }
+        .fc-aside p { max-width: 30rem; margin: 0; padding-left: 20px; border-left: 2px solid var(--accent); color: rgba(255, 255, 255, .82); font-size: clamp(1.02rem, 1.25vw, 1.2rem); line-height: 1.55 }
+        /* wide screens: lead + buttons sit in the space right of the two shorter lines */
+        @media (min-width: 1200px) {
+            .fc-aside { display: block; position: absolute; right: 0; bottom: .5em; width: min(360px, 27vw); margin: 0; padding: 0 0 0 24px; border-top: 0; border-left: 1px solid rgba(255, 255, 255, .26) }
+            .fc-aside p { margin: 0 0 24px; padding: 0; border: 0 }
+            .fc-aside .wp-block-buttons { flex-direction: column; align-items: flex-start }
+        }
+        @media (max-width: 599px) {
+            .fc-title { font-size: 12.4vw }
+            .fc-l2 { padding-left: 1em } .fc-l3 { padding-left: .3em }
+            .fc-ph { width: 1.36em; height: 1.1em; margin-top: -.2em; margin-bottom: -.2em; vertical-align: -.28em }
+            .fc-ph--b { vertical-align: -.02em }
+            .fc-aside .wp-block-buttons { width: 100% }
+            .final::before { background: rgba(6, 21, 54, .66) }
+        }
+        @media (prefers-reduced-motion: reduce) { .fc-ph img { animation: none } .fc-ph img:first-child { opacity: 1 } }
 
         /* ---------- Contact ---------- */
         .contact-sec { background: #fff }
@@ -1775,8 +1848,6 @@
             .foot-brand { grid-column: 1 / -1 }
         }
         @media (max-width:767px) {
-            .final { align-items: flex-end; min-height: 640px }
-            .final::before { background: linear-gradient(to top, rgba(8, 12, 26, .94) 0%, rgba(8, 12, 26, .72) 55%, rgba(8, 12, 26, .2) 100%) }
             .xp { flex-direction: column; height: auto; gap: 12px }
             .xp-panel { flex: none; height: 150px; transition: height 1s cubic-bezier(.7, 0, .2, 1) }
             .xp-panel[data-active="true"] { height: 460px }
@@ -1941,6 +2012,7 @@
                         class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-24">
                         <a href="https://www.newagesmb.com/#contact" aria-current="page">Contact</a></li>
                 </ul> <a class="btn btn-primary m-only" href="https://www.newagesmb.com/#contact">Get a Free Audit</a>
+                <a class="m-only m-phone" href="tel:+16099199816"><svg class="i" aria-hidden="true"><use href="#i-phone" /></svg>+1 (609) 919-9816</a>
             </nav>
             <div class="nav-cta">
                 <a class="nav-phone" href="tel:+16099199816"><svg class="i" aria-hidden="true">
@@ -2749,19 +2821,23 @@
             </div>
         </section>
 
-        <!-- Final call to action: photo opens from an inset card to full-bleed -->
+        <!-- Final call to action: big type with two tilted photo frames that cycle every 3s -->
         <section class="wp-block-group final" data-why-media>
-            <img class="final-img" data-why-image
-                src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1600&q=70" srcset="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=70 1200w, https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1600&q=70 1600w, https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=2200&q=70 2200w" sizes="100vw"
-                width="2400" height="1400" alt="" loading="lazy" decoding="async">
-            <div class="wrap">
-                <h2 data-anim="words">Ready to Grow Your New Jersey Business?</h2>
-                <p data-anim>More calls, more bookings and more customers from your own town.</p>
-                <div class="wp-block-buttons" data-anim>
-                    <div class="wp-block-button is-style-white has-arrow"><a class="wp-block-button__link"
-                            href="#contact"><span>Get a Free Growth Audit</span></a></div>
-                    <div class="wp-block-button is-style-ghost"><a class="wp-block-button__link"
-                            href="#contact"><span>Speak With a Specialist</span></a></div>
+            <img class="final-img" data-why-image src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1600&q=70" srcset="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=70 1200w, https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1600&q=70 1600w, https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=2200&q=70 2200w" sizes="100vw" width="2400" height="1400" alt="" loading="lazy" decoding="async">
+            <div class="wrap fc-grid">
+                <h2 class="fc-title" data-fc>
+                    <span class="fc-l fc-l1">Ready to Grow <span class="fc-ph fc-ph--a" data-inline aria-hidden="true"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=520&h=480&q=70" width="520" height="480" alt="" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=520&h=480&q=70" width="520" height="480" alt="" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=520&h=480&q=70" width="520" height="480" alt="" loading="lazy" decoding="async"></span> Your</span>
+                    <span class="fc-l fc-l2">New Jersey</span>
+                    <span class="fc-l fc-l3"><span class="fc-ph fc-ph--b" data-inline aria-hidden="true"><img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=520&h=480&q=70" width="520" height="480" alt="" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=520&h=480&q=70" width="520" height="480" alt="" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=520&h=480&q=70" width="520" height="480" alt="" loading="lazy" decoding="async"></span> Business?</span>
+                </h2>
+                <div class="fc-aside">
+                    <p data-anim>More calls, more bookings and more customers from your own town.</p>
+                    <div class="wp-block-buttons" data-anim>
+                        <div class="wp-block-button is-style-white has-arrow"><a class="wp-block-button__link"
+                                href="#contact"><span>Get a Free Growth Audit</span></a></div>
+                        <div class="wp-block-button is-style-ghost"><a class="wp-block-button__link"
+                                href="#contact"><span>Speak With a Specialist</span></a></div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -3207,6 +3283,38 @@
             var gsap = window.gsap, ST = window.ScrollTrigger;
             var root = document.documentElement;
 
+            /* Header: reading progress, hide on scroll down / show on scroll up, rolling link text. */
+            var tb = document.getElementById('topbar'), tbNav = tb && tb.querySelector('.nav');
+            if (tbNav) {
+                var prog = document.createElement('span');
+                prog.className = 'nav-progress'; prog.setAttribute('aria-hidden', 'true');
+                tbNav.appendChild(prog);
+                var lastY = window.scrollY, tbTick = false;
+                var tbUpdate = function () {
+                    var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+                    tbNav.style.setProperty('--sp', max > 0 ? Math.min(1, y / max) : 0);
+                    if (tb.classList.contains('open') || y < 320) { tb.classList.remove('is-hidden'); }
+                    else if (y - lastY > 8) { tb.classList.add('is-hidden'); }
+                    else if (lastY - y > 8) { tb.classList.remove('is-hidden'); }
+                    if (Math.abs(y - lastY) > 8) { lastY = y; }
+                    tbTick = false;
+                };
+                window.addEventListener('scroll', function () { if (!tbTick) { tbTick = true; requestAnimationFrame(tbUpdate); } }, { passive: true });
+                tb.addEventListener('focusin', function () { tb.classList.remove('is-hidden'); });
+                tbUpdate();
+                tb.querySelectorAll('.menu a').forEach(function (a) {
+                    var roll = document.createElement('span'), inner = document.createElement('span');
+                    roll.className = 'roll'; inner.textContent = a.textContent.trim();
+                    roll.appendChild(inner); a.textContent = ''; a.appendChild(roll);
+                    // full-screen mobile menu: close it after a link is tapped (if main.js has not already)
+                    a.addEventListener('click', function () {
+                        setTimeout(function () { var b = document.getElementById('burger'); if (tb.classList.contains('open') && b) { b.click(); } }, 60);
+                    });
+                });
+                var mPhone = tb.querySelector('.m-phone');
+                if (mPhone) { mPhone.addEventListener('click', function () { setTimeout(function () { var b = document.getElementById('burger'); if (tb.classList.contains('open') && b) { b.click(); } }, 60); }); }
+            }
+
             /* Nav hover pill: slides under the hovered link. */
             var nav = document.querySelector('.site-nav'), ind = nav && nav.querySelector('.nav-ind');
             if (ind) {
@@ -3578,6 +3686,16 @@
                 onView(g, gsap.timeline().fromTo(g.children, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 1, stagger: .09, ease: 'expo.out' }), '0px 0px -10% 0px');
             });
 
+            /* Final CTA: words rise line by line, then the two photo frames drop in with their tilt. */
+            var fcT = document.querySelector('[data-fc]');
+            if (fcT) {
+                var fcOut = splitWords(fcT), fcPh = fcT.querySelectorAll('.fc-ph');
+                var fcTl = gsap.timeline();
+                fcTl.fromTo(fcOut.filter(function (n) { return !n.classList.contains('fc-ph'); }), { yPercent: 115 }, { yPercent: 0, duration: 1.1, stagger: .06, ease: 'expo.out' })
+                    .fromTo(fcPh, { autoAlpha: 0, scale: .5, rotation: 0, y: 30 }, { autoAlpha: 1, scale: 1, y: 0, rotation: function (i) { return i ? 9 : -9; }, duration: 1.1, stagger: .15, ease: 'back.out(1.6)' }, .35);
+                onView(fcT, fcTl);
+            }
+
             /* Full-bleed photo bands open from an inset card to edge-to-edge as they scroll in. */
             document.querySelectorAll('[data-why-media]').forEach(function (m) {
                 var img = m.querySelector('[data-why-image]');
@@ -3756,8 +3874,9 @@
                     .fromTo(ctEl, { clipPath: 'inset(0% 50% 0% 50% round 44px)' }, { clipPath: 'inset(0% 0% 0% 0% round 44px)', duration: 1.3, ease: 'expo.inOut', clearProps: 'clipPath' }, 0)
                     .from(ctEl.querySelectorAll('.ticks li'), { x: -40, opacity: 0, duration: .8, stagger: .1, ease: 'expo.out', clearProps: 'transform,opacity' }, .8)
                     .from(ctEl.querySelectorAll('.info p'), { x: -40, opacity: 0, duration: .8, stagger: .08, ease: 'expo.out', clearProps: 'transform,opacity' }, 1)
-                    .from(ctEl.querySelector('.form-card'), { y: 90, rotationX: 16, opacity: 0, transformPerspective: 1400, transformOrigin: '50% 100%', duration: 1.3, ease: 'expo.out', clearProps: 'transform,opacity' }, .7)
-                    .from(ctEl.querySelectorAll('.form-card h3, .form-card .field, .form-card .btn'), { y: 24, opacity: 0, duration: .7, stagger: .05, ease: 'expo.out', clearProps: 'transform,opacity' }, .95);
+                    // form card: rises while a curtain wipe unveils it bottom-up, then the fields drop in one by one
+                    .fromTo(ctEl.querySelector('.form-card'), { y: 60, clipPath: 'inset(100% 0% 0% 0% round 32px)' }, { y: 0, clipPath: 'inset(0% 0% 0% 0% round 32px)', duration: 1.2, ease: 'power4.inOut', clearProps: 'transform,clipPath' }, .6)
+                    .fromTo(ctEl.querySelectorAll('.form-card h3, .form-card .field, .form-card .btn'), { y: -14, autoAlpha: 0, filter: 'blur(4px)' }, { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: .8, stagger: .06, ease: 'power3.out', clearProps: 'transform,filter' }, 1.25);
                 onView(ctEl, ctTl, '0px 0px -20% 0px');
             }
             var fqEl = document.querySelector('#faq .faq-list');
