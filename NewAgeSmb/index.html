@@ -2155,7 +2155,7 @@
                 </div>
                 <div class="vc-back" inert>
                     <!-- Sample clip (Pexels, free licence): replace with the real overview video -->
-                    <video class="vc-video" playsinline controls preload="none"
+                    <video class="vc-video" playsinline muted controls preload="none"
                         poster="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1600&q=75">
                         <source src="https://videos.pexels.com/video-files/3255275/3255275-hd_1920_1080_25fps.mp4" type="video/mp4">
                     </video>
@@ -3386,6 +3386,8 @@
             if (vScene) {
                 var vFlip = vScene.querySelector('.vc-flip'), vFront = vScene.querySelector('.video-card'), vBack = vScene.querySelector('.vc-back');
                 var vVid = vBack.querySelector('video'), vClose = vBack.querySelector('.vc-close'), vTimer, vIn = false;
+                // muted attribute lets iOS autoplay; if a browser still refuses (e.g. sound without a tap), retry muted
+                var vPlay = function () { vVid.play().catch(function () { vVid.muted = true; vVid.play().catch(function () {}); }); };
                 var openVideo = function (e) {
                     if (e) { e.preventDefault(); e.stopPropagation(); }
                     if (vFlip.classList.contains('is-flipped')) { return; }
@@ -3393,8 +3395,9 @@
                     vFront.inert = true; vBack.inert = false;
                     vVid.preload = 'auto';
                     clearTimeout(vTimer);
-                    // the flip takes 700ms: an auto-open only plays if the card is still on screen by then
-                    vTimer = setTimeout(function () { if (e || vIn) { vVid.play().catch(function () {}); } if (e) { vClose.focus({ preventScroll: true }); } }, reduce ? 0 : 700);
+                    // a tap plays with sound inside the gesture (iOS needs that); an auto-open waits out the 700ms flip and plays only if still on screen
+                    if (e) { vVid.muted = false; vPlay(); }
+                    vTimer = setTimeout(function () { if (e) { vClose.focus({ preventScroll: true }); } else if (vIn) { vPlay(); } }, reduce ? 0 : 700);
                 };
                 var closeVideo = function () {
                     if (!vFlip.classList.contains('is-flipped')) { return; }
@@ -3411,10 +3414,9 @@
                     vIn = en[en.length - 1].isIntersecting;
                     if (!vIn) { vVid.pause(); return; }
                     if (reduce) { return; }
-                    if (!vFlip.classList.contains('is-flipped')) { if (!vVid.dataset.touched) { vVid.muted = true; } openVideo(); }
-                    else { vVid.play().catch(function () {}); }
+                    if (!vFlip.classList.contains('is-flipped')) { openVideo(); }
+                    else { vPlay(); }
                 }, { threshold: .6 }).observe(vScene);
-                vVid.addEventListener('volumechange', function () { if (!vVid.muted) { vVid.dataset.touched = '1'; } });
             }
 
             /* Why panels: click/focus opens a panel; with motion allowed they also advance on their own. */
